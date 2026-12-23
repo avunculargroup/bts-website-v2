@@ -17,11 +17,15 @@ export function NoteAndMinute() {
           <TreasuryNoteSignup />
         </div>
         <div id='minute' className='scroll-mt-20 lg:border-l lg:border-[#D9D3C3] lg:pl-20'>
-          <Eyebrow>Now in alpha</Eyebrow>
-          <h2 className='font-display font-medium text-[32px] leading-tight text-[#1A1915] mb-4'>Minute</h2>
-          <p className='text-[#4A4740] mb-8'>
-            A daily brief for finance teams that hold bitcoin. We are opening it to a small group first.
+          <Eyebrow>Minute · Alpha in Q1 2027</Eyebrow>
+          <h2 className='font-display font-medium text-[32px] leading-tight text-[#1A1915] mb-4'>
+            Bitcoin evidence for your board.
+          </h2>
+          <p className='text-[#4A4740] mb-3'>
+            A dated, sourced record of what&rsquo;s changing in bitcoin, with tools to turn it into a board paper,
+            audit committee note or treasury policy.
           </p>
+          <p className='text-[#4A4740] mb-8'>We are opening it to a small group first.</p>
           <MinuteWaitlist />
         </div>
       </Container>
