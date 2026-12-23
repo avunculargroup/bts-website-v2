@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/site';
 
-const disallow = ['/api/', '/demo'];
+const disallow = ['/api/'];
 
 // AI search, answer and training crawlers. Listed explicitly (rather than
 // relying on `*`) so the site's intent is unambiguous: we want BTS to be

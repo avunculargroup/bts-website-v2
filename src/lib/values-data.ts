@@ -291,12 +291,12 @@ export const values: Value[] = [
   {
     id: 'wealth',
     title: 'Wealth & prosperity',
-    description: 'Historical long-term appreciation, digital gold allocation, fractional ownership access.',
+    description: 'Fixed supply, the digital gold comparison, owning a fraction of a coin.',
     icon: TrendingUp,
     category: 'Financial',
     bulletPoints: [
-      'Explain that bitcoin\'s scarcity and growing adoption have historically driven long‑term price appreciation, though past performance doesn\'t guarantee future results.',
-      'Mention that some investors see bitcoin as "digital gold" and allocate a small portion of their portfolio to it as a potential store of value.',
+      'Explain that bitcoin\'s supply is fixed at 21 million, and that its price has been volatile, rising and falling sharply over its history.',
+      'Mention that some people describe bitcoin as "digital gold" because of that fixed supply and the way it is held as a store of value.',
       'Highlight that owning even a fraction of a bitcoin allows participation in a new asset class.',
     ],
   },

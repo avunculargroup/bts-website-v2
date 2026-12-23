@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { detailsTable, eyebrow, emailInlinedAttachments, heading, renderEmail } from '@/lib/email/layout';
 
 export async function POST(request: NextRequest) {
   try {
@@ -20,19 +21,26 @@ export async function POST(request: NextRequest) {
 
     const credentials = Buffer.from(`${MAILJET_API_KEY}:${MAILJET_SECRET_KEY}`).toString('base64');
 
-    const subject = `New ${sessionType} booking request`;
-    const html = `
-      <h2>New Session Booking Request</h2>
-      <p><strong>Name:</strong> ${name}</p>
-      <p><strong>Email:</strong> ${email}</p>
-      ${phone ? `<p><strong>Phone:</strong> ${phone}</p>` : ''}
-      ${company ? `<p><strong>Company:</strong> ${company}</p>` : ''}
-      ${role ? `<p><strong>Role:</strong> ${role}</p>` : ''}
-      <p><strong>Session Type:</strong> ${sessionType}</p>
-      ${preferredDate ? `<p><strong>Preferred Date:</strong> ${preferredDate}</p>` : ''}
-      ${attendees ? `<p><strong>Estimated Attendees:</strong> ${attendees}</p>` : ''}
-      ${notes ? `<p><strong>Notes:</strong><br/> ${String(notes).replace(/\n/g, '<br>')}</p>` : ''}
-    `;
+    const subject = `New website enquiry: ${String(sessionType).slice(0, 60)}`;
+    const html = renderEmail({
+      preheader: `${name} sent an enquiry about ${sessionType}.`,
+      publicFooter: false,
+      content: `
+        ${eyebrow('Website enquiry')}
+        ${heading(String(sessionType), 28)}
+        ${detailsTable([
+          ['Name', name],
+          ['Email', email],
+          ['Phone', phone],
+          ['Organisation', company],
+          ['Role', role],
+          ['Interested in', sessionType],
+          ['Preferred date', preferredDate],
+          ['Attendees', attendees],
+          ['Notes', notes],
+        ])}
+      `,
+    });
 
     const mj = await fetch('https://api.mailjet.com/v3.1/send', {
       method: 'POST',
@@ -47,7 +55,8 @@ export async function POST(request: NextRequest) {
             To: [ { Email: 'bookings@btreasury.com.au', Name: 'BTS Bookings' } ],
             Subject: subject,
             HTMLPart: html,
-            TextPart: `New Session Booking Request\n\nName: ${name}\nEmail: ${email}\n${phone ? `Phone: ${phone}\n` : ''}${company ? `Company: ${company}\n` : ''}${role ? `Role: ${role}\n` : ''}Session Type: ${sessionType}\n${preferredDate ? `Preferred Date: ${preferredDate}\n` : ''}${attendees ? `Estimated Attendees: ${attendees}\n` : ''}${notes ? `\nNotes:\n${notes}` : ''}`
+            TextPart: `New Session Booking Request\n\nName: ${name}\nEmail: ${email}\n${phone ? `Phone: ${phone}\n` : ''}${company ? `Company: ${company}\n` : ''}${role ? `Role: ${role}\n` : ''}Session Type: ${sessionType}\n${preferredDate ? `Preferred Date: ${preferredDate}\n` : ''}${attendees ? `Estimated Attendees: ${attendees}\n` : ''}${notes ? `\nNotes:\n${notes}` : ''}`,
+            InlinedAttachments: emailInlinedAttachments,
           }
         ]
       })

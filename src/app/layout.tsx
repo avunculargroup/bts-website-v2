@@ -1,11 +1,18 @@
 import type { Metadata, Viewport } from 'next';
-import { Playfair_Display, DM_Sans, JetBrains_Mono } from 'next/font/google';
+import { Cormorant_Garamond, Playfair_Display, DM_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { organizationGraph } from '@/lib/site';
+
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  variable: '--font-cormorant',
+  weight: ['500', '600'],
+  style: ['normal', 'italic'],
+});
 
 const playfairDisplay = Playfair_Display({
   subsets: ['latin'],
@@ -28,11 +35,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://bitcointreasurysolutions.com.au'),
   title: {
-    default: 'Bitcoin Treasury Solutions - Structured Bitcoin Learning for Australia\'s Professionals',
+    default: 'Bitcoin Treasury Solutions | Corporate Bitcoin training and executive coaching',
     template: '%s | Bitcoin Treasury Solutions'
   },
-  description: 'Structured Bitcoin Learning for Australia\'s Professionals. Training, consulting, and public events to help your organisation understand Bitcoin, accept and store it safely, and implement advanced self-custody strategies.',
-  keywords: ['Bitcoin training Australia', 'Bitcoin education', 'Bitcoin consulting Melbourne', 'Bitcoin treasury solutions', 'SME Bitcoin adoption', 'Corporate Bitcoin training', 'Bitcoin investment Australia', 'self-custody Bitcoin', 'Bitcoin accounting', 'Bitcoin for professionals'],
+  description: 'In-house Bitcoin training and executive coaching for Australian companies, SMEs and accounting firms. Independent, tailored to each organisation and delivered in person.',
+  keywords: ['Corporate Bitcoin training', 'Bitcoin training Australia', 'Bitcoin executive coaching', 'Bitcoin training Melbourne', 'Bitcoin treasury policy', 'Bitcoin for accountants', 'Bitcoin for finance teams', 'Bitcoin self-custody for companies', 'Bitcoin governance'],
   authors: [{ name: 'BTS', url: 'https://bitcointreasurysolutions.com.au' }],
   creator: 'Avuncular Group Pty Ltd',
   publisher: 'Bitcoin Treasury Solutions',
@@ -44,8 +51,8 @@ export const metadata: Metadata = {
     locale: 'en_AU',
     url: 'https://bitcointreasurysolutions.com.au',
     siteName: 'Bitcoin Treasury Solutions',
-    title: 'Bitcoin Treasury Solutions - Structured Learning For Professionals',
-    description: 'Structured Bitcoin Learning for Australia\'s Professionals. Training, consulting, and public events to help your organisation understand Bitcoin and implement advanced self-custody strategies.',
+    title: 'Bitcoin Treasury Solutions | Corporate Bitcoin training and executive coaching',
+    description: 'In-house Bitcoin training and executive coaching for Australian companies, SMEs and accounting firms.',
     emails: ['enquiry@btreasury.com.au'],
     countryName: 'Australia',
     images: [
@@ -53,14 +60,14 @@ export const metadata: Metadata = {
         url: '/images/open-graph-v2.png',
         width: 1200,
         height: 630,
-        alt: 'Bitcoin Treasury Solutions - Structured Learning For Professionals',
+        alt: 'Bitcoin Treasury Solutions',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Bitcoin Treasury Solutions - Structured Learning For Professionals',
-    description: 'Structured Bitcoin Learning for Australia\'s Professionals. Training, consulting, and public events.',
+    title: 'Bitcoin Treasury Solutions | Corporate Bitcoin training and executive coaching',
+    description: 'In-house Bitcoin training and executive coaching for Australian companies, SMEs and accounting firms.',
     site: '@btreasuryau',
     creator: '@btreasuryau',
     images: ['/images/open-graph-v2.png'],
@@ -97,7 +104,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#b28a44',
+  themeColor: '#0d0d0e',
 };
 
 export default function RootLayout({
@@ -108,16 +115,14 @@ export default function RootLayout({
   const organizationSchema = organizationGraph();
 
   return (
-    <html lang='en-AU' className={`${playfairDisplay.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}>
+    <html lang='en-AU' className={`${cormorant.variable} ${playfairDisplay.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}>
       <head>
         <link rel="preconnect" href="https://www.youtube.com" />
         <link rel="preconnect" href="https://img.youtube.com" />
         <link rel="preconnect" href="https://calendly.com" />
-        <link rel="preconnect" href="https://x.com" />
         <link rel="dns-prefetch" href="https://www.youtube.com" />
         <link rel="dns-prefetch" href="https://img.youtube.com" />
         <link rel="dns-prefetch" href="https://calendly.com" />
-        <link rel="dns-prefetch" href="https://x.com" />
       </head>
       <body className='min-h-screen flex flex-col antialiased bg-background text-foreground'>
         <script
@@ -128,7 +133,7 @@ export default function RootLayout({
         />
         <a 
           href="#main-content" 
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-accent-500 focus:text-white focus:rounded-lg focus:font-semibold focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#0D0D0E] focus:text-[#F5D67A] focus:rounded-[2px] focus:font-semibold focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2"
         >
           Skip to main content
         </a>

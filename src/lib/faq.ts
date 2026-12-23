@@ -3,7 +3,7 @@ export interface FaqItem {
   answer: string;
 }
 
-/** Common Bitcoin questions and criticisms, shown on /resources and published in llms-full.txt. */
+/** Common Bitcoin questions and criticisms, shown on /research and published in llms-full.txt. */
 export const faqData: FaqItem[] = [
   {
     question: 'Is Bitcoin a Ponzi?',
@@ -35,17 +35,17 @@ export const faqData: FaqItem[] = [
   {
     question: 'How is Bitcoin treated under Australian regulation?',
     answer:
-      'In Australia, Bitcoin is treated more like a capital asset (akin to property) rather than a traditional financial product. Other cryptos may be handled differently. Financial products tied to Bitcoin (like ETFs) exist, each with trade-offs around custody, convenience and fees.',
+      'In Australia, Bitcoin is treated more like a capital asset (akin to property) rather than a traditional financial product. Other digital tokens may be handled differently. Financial products tied to Bitcoin (like ETFs) exist, each with trade-offs around custody, convenience and fees.',
   },
   {
     question: "Doesn't Bitcoin's energy use harm the environment?",
     answer:
-      'Bitcoin mining consumes energy, but an increasing share comes from renewable sources. Mining can capture wasted methane and provide flexible demand that helps stabilise grids. Its energy footprint should be viewed in context alongside the energy use of banking, gold mining, and other systems it might replace.',
+      'Bitcoin mining consumes energy, but an increasing share comes from renewable sources. Mining can capture wasted methane and provide flexible demand that helps stabilise grids. Its energy footprint makes more sense viewed in context alongside the energy use of banking, gold mining, and other systems it might replace.',
   },
   {
-    question: "Isn't cryptocurrency mainly used for crime?",
+    question: "Isn't Bitcoin mainly used for crime?",
     answer:
-      "Illicit activity accounts for a small fraction of crypto transactions, far below the rates seen in traditional finance. Bitcoin's public ledger makes it less attractive for criminals than physical cash, since every transaction leaves a trace.",
+      "Illicit activity accounts for a small fraction of Bitcoin transactions, far below the rates seen in traditional finance. Bitcoin's public ledger makes it less attractive for criminals than physical cash, since every transaction leaves a trace.",
   },
   {
     question: 'What about transaction speed and scalability?',

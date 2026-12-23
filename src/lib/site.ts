@@ -14,11 +14,11 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const site = {
   name: 'Bitcoin Treasury Solutions',
   alternateName: 'BTS',
-  tagline: "Structured Bitcoin Learning for Australia's Professionals",
+  tagline: 'Corporate Bitcoin training and executive coaching',
   description:
-    "Structured Bitcoin Learning for Australia's Professionals. Training, consulting, and public events to help your organisation understand Bitcoin, accept and store it safely, and implement advanced self-custody strategies.",
+    'In-house Bitcoin training and executive coaching for Australian companies, SMEs and accounting firms. Independent, tailored to each organisation and delivered in person.',
   summary:
-    'Bitcoin Treasury Solutions (BTS) is a Melbourne-based Bitcoin education company. It runs corporate Bitcoin training, one-on-one and small-team consulting, and small-group public workshops for Australian professionals, SMEs, public companies, accountants and treasury teams. BTS teaches rather than sells: no product pushing and no fast-fortune promises.',
+    'Bitcoin Treasury Solutions (BTS) is a Melbourne-based Bitcoin education business. It runs in-house Bitcoin training for finance teams and boards, executive coaching for directors and senior leaders, and facilitation for organisations drafting a Bitcoin treasury policy. Its clients are Australian companies, SMEs and accounting firms. Each engagement is tailored to the organisation. BTS is independent: it sells no product and gives no financial advice.',
   email: 'enquiry@btreasury.com.au',
   bookingUrl: 'https://calendly.com/carri27/30min',
   logo: `${SITE_URL}/images/logo.svg`,
@@ -45,12 +45,11 @@ export const site = {
     'Bitcoin',
     'Bitcoin education',
     'Corporate Bitcoin treasury',
-    'Bitcoin self-custody',
+    'Bitcoin treasury policy and governance',
+    'Bitcoin self-custody for organisations',
     'Bitcoin security and key management',
     'Accepting Bitcoin payments in business',
-    'Bitcoin corporate governance',
-    'Australian taxation of Bitcoin',
-    'Bitcoin investment risk management',
+    'Australian accounting and tax treatment of Bitcoin',
   ],
 } as const;
 
@@ -58,100 +57,72 @@ export const founders = [
   {
     id: `${SITE_URL}/about#carri`,
     name: 'Carri Crawford',
-    jobTitle: 'Director, Coach & Finance Expert',
+    jobTitle: 'Director and executive coach',
     linkedin: 'https://www.linkedin.com/in/carolyn-carri-crawford-38305a5/',
-    bio: 'Over 20 years in financial services and 20 years coaching executives. Specialises in translating complex financial topics into clear, actionable steps.',
+    bio: 'Over 20 years in financial services and 20 years coaching executives. Translates complex financial topics into clear, practical steps for finance leaders.',
   },
   {
     id: `${SITE_URL}/about#chris`,
     name: 'Chris Pollard',
-    jobTitle: 'Director, Technologist & Bitcoin Specialist',
+    jobTitle: 'Director and Bitcoin specialist',
     linkedin: 'https://www.linkedin.com/in/chris-pollard-au/',
-    bio: 'Deep technology expertise and years of Bitcoin study, focused on Bitcoin as a store of value and medium of exchange for individuals and corporations.',
+    bio: 'Deep technology expertise and years of Bitcoin study. Covers how the network works, custody and security, and how organisations hold and account for bitcoin.',
   },
 ] as const;
 
 export const services = [
   {
-    name: 'Bitcoin Training',
-    serviceType: 'Bitcoin Education Training',
-    url: `${SITE_URL}/contact`,
+    name: 'In-house Bitcoin training',
+    serviceType: 'Corporate Bitcoin Training',
+    url: `${SITE_URL}/training`,
     description:
-      "Tailored programs for SME businesses, public companies, and community groups. Whether your organisation wants to understand Bitcoin's potential or prepare for digital asset adoption.",
+      'In-person sessions for finance teams, boards and accounting firms, tailored to what your organisation needs to understand.',
     features: [
-      'Understanding fundamentals of Bitcoin, the network and the asset',
-      'Accepting and storing bitcoin safely',
-      'Advanced self-custody strategies',
+      'How Bitcoin works, the network and the asset',
+      'Custody, security and key management for organisations',
+      'Accounting, tax and reporting considerations in Australia',
+      'Governance and treasury policy',
     ],
   },
   {
-    name: 'Bitcoin Consulting',
-    serviceType: 'Bitcoin Consulting',
-    url: `${SITE_URL}/contact`,
+    name: 'Executive coaching',
+    serviceType: 'Bitcoin Executive Coaching',
+    url: `${SITE_URL}/coaching`,
     description:
-      'One-on-one and small team coaching for deeper guidance. We explore your specific goals, risk tolerance and investment horizon to build customised plans.',
+      'One-on-one or small-group sessions for directors and senior leaders, over a series of meetings at your pace.',
     features: [
-      'Personalised Bitcoin integration strategies',
-      'Fitting bitcoin into corporate governance',
-      'Ongoing support as the landscape evolves',
-      'Tailored risk assessment and management',
+      'Working through your questions privately',
+      'Preparing for board conversations',
+      'Following the topic as it develops',
     ],
   },
   {
-    name: 'Public Events',
-    serviceType: 'Bitcoin Education Workshops',
-    url: `${SITE_URL}/events`,
+    name: 'Policy facilitation',
+    serviceType: 'Bitcoin Treasury Policy Facilitation',
+    url: `${SITE_URL}/training`,
     description:
-      'Small-group workshops and educational sessions designed for curious investors aged 35 and over. Learn Bitcoin fundamentals in a supportive, jargon-free environment.',
+      'Facilitated sessions that help your leadership team work through the questions a Bitcoin treasury policy needs to answer.',
     features: [
-      'What Bitcoin is and why it matters',
-      'How Bitcoin fits into diversified investment strategies',
-      'Practical steps to buy, store and safeguard Bitcoin',
+      'Purpose, limits and approvals',
+      'Custody arrangements and responsibilities',
+      'Reporting and review',
     ],
   },
 ] as const;
 
 export const keyPages = [
-  {
-    path: '/',
-    title: 'Home',
-    description: 'Overview of BTS training, consulting and public events.',
-  },
-  {
-    path: '/about',
-    title: 'About',
-    description: 'Our story, mission, values and directors.',
-  },
-  {
-    path: '/resources',
-    title: 'Resources & Bitcoin FAQ',
-    description:
-      'Curated research, videos and answers to common Bitcoin questions and criticisms.',
-  },
-  {
-    path: '/calculator',
-    title: 'Bitcoin CAGR Calculator',
-    description:
-      'Historic Bitcoin CAGR, future projections and Australian tax scenarios.',
-  },
-  {
-    path: '/values',
-    title: 'Bitcoin Through Values',
-    description:
-      'Build a personalised, values-based explanation of Bitcoin for a colleague or loved one.',
-  },
-  {
-    path: '/events',
-    title: 'Events',
-    description:
-      'Melbourne workshops and community events; interstate on request.',
-  },
-  {
-    path: '/contact',
-    title: 'Contact',
-    description: 'Book a workshop or schedule a call.',
-  },
+  { path: '/', title: 'Home', description: 'Corporate Bitcoin training and executive coaching from BTS.' },
+  { path: '/training', title: 'Training', description: 'In-house Bitcoin training for finance teams and boards, tailored to each organisation.' },
+  { path: '/coaching', title: 'Coaching', description: 'Executive coaching on Bitcoin for directors and senior leaders.' },
+  { path: '/accountants', title: 'For accountants', description: 'Bitcoin training for accounting firms whose clients are asking about it.' },
+  { path: '/about', title: 'About', description: 'Who we are, how we work and our directors.' },
+  { path: '/research', title: 'Research', description: 'Reports, videos and answers to common questions about Bitcoin.' },
+  { path: '/values', title: 'Bitcoin through values', description: 'A short guide for explaining Bitcoin to a board or colleague in terms of what they value.' },
+  { path: '/contact', title: 'Contact', description: 'Enquire about training or coaching, or book a call.' },
 ] as const;
+
+/** Legal line shown in the footer. */
+export const legalLine = `Bitcoin Treasury Solutions is a business name of Avuncular Group Pty Ltd, ABN 82 683 088 173.`;
 
 /** Organization + WebSite + founder Person nodes, linked by @id. */
 export function organizationGraph() {
@@ -188,7 +159,6 @@ export function organizationGraph() {
         },
         areaServed: { '@type': 'Country', name: 'Australia' },
         knowsAbout: site.knowsAbout,
-        priceRange: '$$',
         sameAs: site.sameAs,
       },
       ...founders.map(f => ({

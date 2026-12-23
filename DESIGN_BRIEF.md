@@ -1,222 +1,118 @@
-# Design Brief — Bitcoin Treasury Solutions website
-**Company:** Bitcoin Treasury Solutions (BTS)
+# Design brief: Bitcoin Treasury Solutions website
+
+**Direction:** Private office (December 2026 rebuild)
+**Business:** Bitcoin Treasury Solutions is a business name of Avuncular Group Pty Ltd, ABN 82 683 088 173.
 
 ---
 
-## Brand Essence
+## Brand essence
 
-Bitcoin Treasury Solutions is a premium company website targetting Australian CFOs and finance executives navigating corporate bitcoin adoption. The design must communicate that this is a serious, credible tool — not a crypto hype product.
+Bitcoin Treasury Solutions (BTS) runs in-house Bitcoin training, executive coaching and policy facilitation for Australian companies, SMEs and accounting firms. The site speaks to CFOs, directors, boards and accounting partners: people who answer for the decision.
 
-The platform sits at the intersection of **institutional finance** and **modern software**. Think: the rigour of a private wealth manager, delivered with the polish of Stripe or Linear.
+The look is a private office: a quiet, well-made room where serious conversations happen. Charcoal and gold, editorial serif headings, generous space and very little decoration. It should feel closer to a private bank or a law firm's letterhead than to a technology product.
 
----
+The site does not sell to individual investors, and it does not sell Minute. Minute appears only as a small alpha waitlist.
 
 ## Personality
 
-**Primary traits:** Trustworthy, Approachable  
-**Secondary traits:** Sophisticated, Calm, Authoritative without being cold
+**Primary:** trustworthy, discreet
+**Secondary:** calm, precise, warm without being casual
 
-The tone is like a highly competent advisor who speaks plainly. It never oversells, never shouts, and never feels speculative or volatile — even though bitcoin itself can be.
+**It never feels like:**
+- Crypto-native or hype (no neon, no glowing coins, no rocket emojis, no price tickers)
+- Generic SaaS (no purple gradients, no stock illustration)
+- Stiff or cold (people's names and faces stay on the page)
 
-**What it should never feel like:**
-- Crypto-native or blockchain-hype aesthetic (no neon, no dark mode by default, no rocket emojis)
-- Generic SaaS template (no purple gradients, no Inter everywhere)
-- Overly corporate or stiff (no clip-art icons, no stock-photo energy)
-
----
-
-## Visual Identity
-
-### Colour Palette
-
-| Role | Value | Usage |
-|------|-------|-------|
-| Background | `#FAFAF8` | Primary page background — warm off-white |
-| Surface | `#FFFFFF` | Cards, panels, modals |
-| Surface subtle | `#F4F4F1` | Secondary sections, input backgrounds |
-| Border | `#E8E6E0` | Dividers, card borders — warm grey |
-| Text primary | `#1A1915` | Headings, body — near-black with warmth |
-| Text secondary | `#6B6860` | Supporting text, labels, captions |
-| Text tertiary | `#9E9C96` | Placeholder text, disabled states |
-| Gold accent | `#C9A84C` | Primary accent — CTAs, highlights, icons |
-| Gold light | `#F0E4C0` | Accent backgrounds, tags, badges |
-| Gold dark | `#9A7A2E` | Hover states, pressed states |
-| Success | `#3D7A5E` | Positive signals, completion states |
-| Warning | `#B8860B` | Caution states (complements gold) |
-| Destructive | `#B04040` | Errors, destructive actions |
-
-**Principle:** The palette is warm, not cold. Avoid pure `#FFFFFF` backgrounds and `#000000` text — always use the warm-tinted versions. Gold should feel like refined accent, not bitcoin-orange branding.
-
-### Typography
-
-**Display / Headings:** `Playfair Display` — serif, editorial, authoritative. Used for hero headings, section titles, and any large typographic moments.
-
-**Body / UI:** `DM Sans` — clean, geometric sans-serif. Readable, modern, not startup-generic. Used for body copy, labels, navigation, buttons.
-
-**Monospace (data):** `JetBrains Mono` — for any numerical data, percentages, bitcoin amounts, or code-like elements.
-
-**Scale (base 16px):**
-- Display: 48–64px, Playfair Display, weight 700
-- H1: 36px, Playfair Display, weight 600
-- H2: 28px, Playfair Display, weight 600
-- H3: 20px, DM Sans, weight 600
-- H4: 16px, DM Sans, weight 600
-- Body: 16px, DM Sans, weight 400, line-height 1.6
-- Small: 14px, DM Sans, weight 400
-- Caption: 12px, DM Sans, weight 500, letter-spacing 0.04em uppercase
-
-**Principle:** Headings use the serif for gravitas. Body stays in the sans for clarity. Never mix two serifs or two sans-serifs.
-
-### Spacing & Layout
-
-- Base unit: `4px`
-- Standard section padding: `80px` vertical on desktop, `48px` on mobile
-- Card padding: `24px`
-- Generous whitespace is a feature — don't fill every gap
-- Max content width: `1200px`, centred
-
-### Border Radius
-
-**Subtle radius (balanced):**
-- Cards, modals, large containers: `12px`
-- Buttons: `8px`
-- Inputs, small elements: `6px`
-- Badges, tags: `4px`
-- Avoid fully circular buttons or pill shapes unless used for tags only
-
-### Shadows
-
-Warm, soft shadows — not cool grey:
-```css
---shadow-sm: 0 1px 3px rgba(26, 25, 21, 0.06), 0 1px 2px rgba(26, 25, 21, 0.04);
---shadow-md: 0 4px 12px rgba(26, 25, 21, 0.08), 0 2px 4px rgba(26, 25, 21, 0.04);
---shadow-lg: 0 12px 32px rgba(26, 25, 21, 0.10), 0 4px 8px rgba(26, 25, 21, 0.06);
-```
+Dark sections are part of the identity. Charcoal is used for the hero, page mastheads, quote bands, enquiry forms and the footer. Content sections sit on cream or parchment so long reading stays comfortable.
 
 ---
+
+## Colour
+
+| Role | Value | Use |
+|------|-------|-----|
+| Charcoal | `#0D0D0E` | Header, hero, mastheads, footer |
+| Charcoal lift | `#1D1B17` | Centre of the radial glow on dark sections |
+| Charcoal line | `#2C2A25` | Borders and dividers on dark |
+| Cream | `#FAFAF8` | Main content background |
+| Parchment | `#F4F1E8` | Alternate bands (Treasury Note, examples, guides) |
+| Surface | `#FFFFFF` | Cards on cream |
+| Border | `#E8E3D6` | Card and divider lines on light |
+| Ink | `#1A1915` | Headings and body on light |
+| Ink secondary | `#4A4740` | Supporting text on light |
+| Gold | `#C9A84C` | Rules, diamonds, focus rings, underlines |
+| Gold gradient | `#B8892A` to `#F5D67A` | Primary buttons, the italic emphasis in the hero |
+| Gold ink | `#7A5F20` | Small gold text on light backgrounds (eyebrows, numerals) |
+| On dark, heading | `#F4F0E6` | Headings on charcoal |
+| On dark, body | `#BDB7AA` | Body text on charcoal |
+| On dark, muted | `#A9A396` | Labels and secondary text on charcoal |
+
+**Contrast:** small gold text on a light background must use gold ink (`#7A5F20`), which meets 4.5:1. Plain gold (`#C9A84C`) is for lines, shapes and large text only. On charcoal, eyebrows use `#D8B65E`.
+
+The dark background is never flat: use `.bg-charcoal-glow`, a radial lift from `#1D1B17` at the centre to `#0D0D0E`.
+
+## Typography
+
+| Role | Font | Notes |
+|------|------|-------|
+| Display | Cormorant Garamond 500 | Headings. Italic for a single emphasised word, often in the gold gradient |
+| Label | Playfair Display, uppercase | Wordmark, navigation, eyebrows. Tracking 0.22em to 0.3em, 10.5px to 13px |
+| Body | DM Sans 400/500 | Body copy, forms, buttons |
+| Mono | JetBrains Mono | Figures, if ever needed |
+
+Scale: hero 46px mobile to 72px desktop; page titles 40px to 56px; section headings 34px to 44px; card headings 22px to 30px; body 15px to 17px.
+
+Headings are sentence case. Eyebrows are uppercase by style, written in sentence case in the source.
+
+## Details
+
+- **Corners:** 2px everywhere. No pill buttons, no large radii.
+- **Diamond rule:** a thin gold line fading out each side with a 45° diamond in the middle (`DiamondRule`). Used above headings on dark sections and between a quote and its attribution.
+- **Numerals:** Roman, in italic Cormorant and gold ink. Upper case (I, II, III) for audiences and principles, lower case with a full stop (i., ii.) for topics.
+- **Shadows:** none. Separation comes from borders and background changes.
+- **Photography:** real photos of Carri and Chris teaching. Cropped tall (4:5) with a small uppercase caption. No stock photos of coins or charts.
 
 ## Components
 
-### Buttons
+All shared pieces live in `src/components/po/`.
 
-- **Primary:** Gold background (`#C9A84C`), near-black text (`#1A1915`), 8px radius. On hover: `#9A7A2E`.
-- **Secondary:** White background, `#E8E6E0` border, near-black text. On hover: `#F4F4F1` background.
-- **Ghost:** Transparent, near-black text. On hover: `#F4F4F1` background.
-- **Destructive:** `#B04040` background, white text.
-- All buttons: `DM Sans`, weight 500, 14–15px, adequate horizontal padding (`20–24px`).
+| Component | Purpose |
+|-----------|---------|
+| `DiamondRule` | The gold rule and diamond |
+| `Eyebrow` | Small uppercase label above a heading, light or dark tone |
+| `Masthead` | Dark header for inner pages: rule, eyebrow, title, intro |
+| `Quote` | Large italic client quote with attribution |
+| `EnquiryForm` | The one enquiry form. Posts to `/api/book-session` with an enquiry type |
+| `TreasuryNoteSignup` | Email sign-up for The Treasury Note. Posts to `/api/newsletter` |
+| `MinuteWaitlist` | Minute alpha waitlist. Posts to `/api/waitlist` |
+| `NoteAndMinute` | Parchment band holding both sign-ups |
+| `VideoEmbed` | Lazy, privacy-enhanced YouTube embed |
 
-### Cards
+**Buttons** (in `globals.css`):
+- `.btn-gold`: gold gradient, charcoal text. The main action on any section.
+- `.btn-outline-dark`: outlined, for a second action on charcoal.
+- `.btn-ink`: charcoal with gold text, for actions on parchment and cream.
+- `.link-underline-gold`: text link with a gold underline.
 
-- White background, `#E8E6E0` border (1px), `12px` radius, `--shadow-sm`
-- On hover (if interactive): `--shadow-md`, subtle lift
-- Avoid heavy card shadows by default — lightness is the aesthetic
+Hover states use CSS only. Do not set colours with inline `style` or change them with `onMouseOver`.
 
-### Navigation
+**Navigation:** Training, Coaching, For accountants, About, then a gold "Book a call" button. Research, The Treasury Note and Minute sit in the footer. The header is charcoal on every page.
 
-- Light background, not dark
-- Logo: "Bitcoin Treasury Guide" wordmark — Playfair Display for "Bitcoin Treasury", DM Sans for "Guide" or "by BTS"
-- Clean horizontal nav on desktop, subtle bottom border separator
-- Active state: gold underline or gold text
+**Forms:** labels above fields in small uppercase Playfair; 2px corners; gold focus ring. Success messages replace the form and make no promise about response times.
 
-### Data & Charts
+## Motion
 
-- Chart accent colours lead with gold (`#C9A84C`), secondary with `#3D7A5E`
-- Axes and grid lines: `#E8E6E0` (warm grey, not cold)
-- Numbers and data values: `JetBrains Mono`
-- Avoid overly colourful charts — restrained palette reads as more trustworthy
+Minimal. Colour transitions of 150ms on links and buttons, a small arrow nudge on list links. Nothing animates on scroll. Respect `prefers-reduced-motion`.
 
-### Forms & Inputs
+## Accessibility
 
-- Border: `#E8E6E0`, radius `6px`, background `#FFFFFF`
-- Focus: gold border (`#C9A84C`), subtle gold glow `rgba(201, 168, 76, 0.15)`
-- Labels: DM Sans, 14px, weight 500, `#1A1915`
+- Text meets WCAG AA contrast (see the colour notes above).
+- Every page has one `h1`, set in the masthead or hero.
+- Decorative numerals and rules are `aria-hidden`.
+- Images that carry meaning have alt text naming who or what is shown. Stock images are described plainly.
 
-## Motion & Interaction
+## What good looks like
 
-- Keep animations subtle and purposeful — this is a serious tool, not an entertainment product
-- Page transitions: simple fade (150ms ease)
-- Card hover: `transform: translateY(-2px)`, shadow increase (200ms ease)
-- Button interactions: 100ms ease, slight scale on press (`scale(0.98)`)
-- No bouncy or elastic animations
-- Loading states: skeleton screens in `#F4F4F1`, not spinners where possible
-
----
-
-## Imagery & Icons
-
-- **Icons:** Lucide icons (already in the stack) — use `stroke-width: 1.5` for a refined feel, not the default heavy weight
-- **No stock photos** of bitcoin coins, physical gold, or generic finance imagery
-- If illustrative elements are needed: simple, geometric line illustrations in the gold/warm palette
-- Australian regulatory context can be subtly referenced through copy, not imagery
-
----
-
-## Voice & Microcopy (design-adjacent)
-
-- Plain, confident language. No jargon unless necessary, and explain it when used.
-- No exclamation marks in UI copy
-- Action labels should be specific: "Review allocation strategy" not "Continue"
-- Empty states should be helpful, not cutesy
-
----
-
-## Design Tokens (CSS Variables)
-
-Implement these as a single source of truth in your theme file:
-
-```css
-:root {
-  /* Colours */
-  --color-bg: #FAFAF8;
-  --color-surface: #FFFFFF;
-  --color-surface-subtle: #F4F4F1;
-  --color-border: #E8E6E0;
-  --color-text-primary: #1A1915;
-  --color-text-secondary: #6B6860;
-  --color-text-tertiary: #9E9C96;
-  --color-gold: #C9A84C;
-  --color-gold-light: #F0E4C0;
-  --color-gold-dark: #9A7A2E;
-  --color-success: #3D7A5E;
-  --color-warning: #B8860B;
-  --color-destructive: #B04040;
-
-  /* Typography */
-  --font-display: 'Playfair Display', Georgia, serif;
-  --font-body: 'DM Sans', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-
-  /* Radius */
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 12px;
-
-  /* Shadows */
-  --shadow-sm: 0 1px 3px rgba(26, 25, 21, 0.06), 0 1px 2px rgba(26, 25, 21, 0.04);
-  --shadow-md: 0 4px 12px rgba(26, 25, 21, 0.08), 0 2px 4px rgba(26, 25, 21, 0.04);
-  --shadow-lg: 0 12px 32px rgba(26, 25, 21, 0.10), 0 4px 8px rgba(26, 25, 21, 0.06);
-}
-```
-
----
-
-## What Good Looks Like
-
-A well-executed screen in this design system should feel like:
-- Opening a well-designed annual report from a premium asset manager
-- Clean enough to focus on the content
-- Warm enough to not feel cold or intimidating
-- Gold accents used sparingly — they should feel earned, not sprayed
-
-When in doubt: more whitespace, less colour, let the typography do the work.
-
----
-
-## How to Use This Brief with Claude Code
-
-1. **Always read this file before making any UI changes**
-2. **Implement design tokens first** — create or update your theme/tokens file before touching components
-3. **Audit existing components against this brief** — identify gaps before refactoring
-4. **Change one component at a time** — nav first, then cards, then forms, etc.
-5. **Check each change against the personality traits** — does this feel trustworthy and approachable?
+- A CFO reading the home page knows within a few seconds that this is in-person training for their team, and that nobody is selling them anything.
+- Each page has one clear next step, usually an enquiry or a call.
+- Nothing on the page would look out of place in a board pack.
