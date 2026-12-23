@@ -1,5 +1,6 @@
 import { escapeHtml } from '@/lib/escape-html';
 import { SITE_URL, legalLine } from '@/lib/site';
+import { emailLogoBase64 } from './logo';
 
 /**
  * Private office email layout.
@@ -25,6 +26,15 @@ const c = {
 const serif = "'Cormorant Garamond', Georgia, 'Times New Roman', serif";
 const label = "'Playfair Display', Georgia, serif";
 const sans = "'DM Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";
+
+/**
+ * The logo travels with the email as an inline attachment (referenced as cid:bts-logo),
+ * so it shows without loading anything from the website. Add this to each Mailjet
+ * message that uses renderEmail.
+ */
+export const emailInlinedAttachments = [
+  { ContentType: 'image/png', Filename: 'bts-logo.png', ContentID: 'bts-logo', Base64Content: emailLogoBase64 },
+];
 
 export const emailStyles = { colours: c, serif, label, sans };
 
@@ -131,7 +141,7 @@ export function renderEmail({ preheader = '', content, publicFooter = true }: La
             <tr>
               <td align="center" style="background:${c.charcoal};padding:32px 24px 28px;border-radius:2px 2px 0 0;">
                 <a href="${SITE_URL}" style="text-decoration:none;">
-                  <img src="${SITE_URL}/images/email/logo.png" width="44" height="44" alt="" style="display:block;margin:0 auto 14px;border:0;outline:none;">
+                  <img src="cid:bts-logo" width="44" height="44" alt="" style="display:block;margin:0 auto 14px;border:0;outline:none;">
                   <span style="font-family:${label};font-size:12px;letter-spacing:0.28em;text-transform:uppercase;color:${c.onDark};">Bitcoin Treasury Solutions</span>
                 </a>
                 <div style="height:18px;line-height:18px;font-size:0;">&nbsp;</div>

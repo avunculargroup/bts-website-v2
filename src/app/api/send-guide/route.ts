@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { values } from '@/lib/values-data';
 import { escapeHtml } from '@/lib/escape-html';
 import { SITE_URL } from '@/lib/site';
-import { button, diamondRule, emailStyles, eyebrow, heading, paragraph, renderEmail } from '@/lib/email/layout';
+import { button, diamondRule, emailStyles, eyebrow, heading, paragraph, renderEmail, emailInlinedAttachments } from '@/lib/email/layout';
 
 /**
  * Emails a "Bitcoin through values" guide.
@@ -109,6 +109,7 @@ export async function POST(request: NextRequest) {
             Subject: 'Your Bitcoin through values guide',
             HTMLPart: html,
             TextPart: text,
+            InlinedAttachments: emailInlinedAttachments,
           },
         ],
       }),

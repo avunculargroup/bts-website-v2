@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { detailsTable, eyebrow, heading, renderEmail } from '@/lib/email/layout';
+import { detailsTable, eyebrow, heading, renderEmail, emailInlinedAttachments } from '@/lib/email/layout';
 
 /**
  * Minute alpha waitlist.
@@ -94,6 +94,7 @@ export async function POST(request: NextRequest) {
             Subject: 'New Minute alpha waitlist sign-up',
             HTMLPart: html,
             TextPart: text,
+            InlinedAttachments: emailInlinedAttachments,
           },
         ],
       }),
