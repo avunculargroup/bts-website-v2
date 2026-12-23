@@ -33,6 +33,11 @@ const audiences = [
   },
 ];
 
+const directors = [
+  { name: 'Carri Crawford', role: 'Executive coach', image: '/images/home/carri.png' },
+  { name: 'Chris Pollard', role: 'Bitcoin specialist', image: '/images/home/chris.jpg' },
+];
+
 const offerings = [
   {
     title: 'In-house training',
@@ -128,31 +133,24 @@ export default function Home() {
       {/* How we work */}
       <section className='bg-[#FAFAF8]'>
         <Container maxWidth='6xl' className='py-20 sm:py-28 grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:items-center'>
-          <div className='grid grid-cols-2 gap-4'>
-            <figure className='m-0'>
-              <Image
-                src='/images/carri_teaches.png'
-                alt='Carri Crawford running a training session'
-                width={600}
-                height={600}
-                className='w-full aspect-[4/5] object-cover rounded-[2px]'
-              />
-              <figcaption className='font-label text-[10.5px] uppercase tracking-[0.22em] text-[#6B6860] mt-3'>
-                Carri Crawford
-              </figcaption>
-            </figure>
-            <figure className='m-0 mt-10'>
-              <Image
-                src='/images/chris_teaches.png'
-                alt='Chris Pollard presenting to a group'
-                width={600}
-                height={400}
-                className='w-full aspect-[4/5] object-cover rounded-[2px]'
-              />
-              <figcaption className='font-label text-[10.5px] uppercase tracking-[0.22em] text-[#6B6860] mt-3'>
-                Chris Pollard
-              </figcaption>
-            </figure>
+          <div className='grid grid-cols-2 gap-6 sm:gap-10 max-w-md mx-auto lg:mx-0'>
+            {directors.map((d) => (
+              <figure key={d.name} className='m-0 text-center'>
+                <Image
+                  src={d.image}
+                  alt={`Portrait of ${d.name}`}
+                  width={320}
+                  height={320}
+                  className='mx-auto w-full max-w-[200px] aspect-square rounded-full object-cover ring-1 ring-[#C9A84C] ring-offset-4 ring-offset-[#FAFAF8]'
+                />
+                <figcaption className='mt-5'>
+                  <span className='block font-display font-medium text-[22px] text-[#1A1915]'>{d.name}</span>
+                  <span className='block font-label text-[10px] uppercase tracking-[0.22em] text-[#7A5F20] mt-1'>
+                    {d.role}
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
           </div>
           <div>
             <Eyebrow>How we work</Eyebrow>
