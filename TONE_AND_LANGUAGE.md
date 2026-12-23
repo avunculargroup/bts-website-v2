@@ -55,7 +55,8 @@ There are no fixed packages. Copy may give examples of an engagement but never a
 
 ## 5. Minute and The Treasury Note
 
-- **Minute** is a daily brief for finance teams that hold bitcoin. On the website it appears only as "Now in alpha" with a waitlist. No editions, prices, features lists or screenshots.
+- **Minute** gives finance teams bitcoin evidence for their board: a dated, sourced record of what's changing in bitcoin, with tools to turn it into a board paper, audit committee note or treasury policy. On the website it appears only in one band, labelled "Alpha in Q1 2027", with that line and a waitlist. No editions, prices, feature lists or screenshots.
+- Minute's own copy rules apply when describing it: no "not X but Y", no "rather than", and no talk of how it is built.
 - **The Treasury Note** is a free letter on Tuesdays with the week's Bitcoin news for Australian finance teams.
 
 ## 6. Microcopy
