@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { escapeHtml } from '@/lib/escape-html';
+import { detailsTable, eyebrow, heading, renderEmail } from '@/lib/email/layout';
 
 /**
  * Minute alpha waitlist.
@@ -55,14 +55,21 @@ export async function POST(request: NextRequest) {
       day: 'numeric',
     });
 
-    const html = `
-      <h2>New Minute alpha waitlist sign-up</h2>
-      <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-      <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-      ${organisation ? `<p><strong>Organisation:</strong> ${escapeHtml(organisation)}</p>` : ''}
-      ${role ? `<p><strong>Role:</strong> ${escapeHtml(role)}</p>` : ''}
-      <p><strong>Date:</strong> ${escapeHtml(date)}</p>
-    `;
+    const html = renderEmail({
+      preheader: `${name} joined the Minute alpha waitlist.`,
+      publicFooter: false,
+      content: `
+        ${eyebrow('Minute alpha')}
+        ${heading('New waitlist sign-up', 28)}
+        ${detailsTable([
+          ['Name', name],
+          ['Email', email],
+          ['Organisation', organisation],
+          ['Role', role],
+          ['Date', date],
+        ])}
+      `,
+    });
     const text = [
       'New Minute alpha waitlist sign-up',
       '',

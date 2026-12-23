@@ -17,24 +17,6 @@ export function EmailForm({ selectedValues, onSuccess, onCancel }: EmailFormProp
   const [message, setMessage] = useState('');
   const [isSuccess, setIsSuccess] = useState(false);
 
-  const formatGuideForEmail = (firstName: string) => {
-    let html = '<h2 style="color: #1a1a1a; font-family: sans-serif; margin-bottom: 20px;">Bitcoin Through Values - Your Personalised Guide</h2>';
-    html += `<p style="color: #4a4a4a; font-family: sans-serif; margin-bottom: 20px;">Dear ${firstName},</p>`;
-    html += '<p style="color: #4a4a4a; font-family: sans-serif; margin-bottom: 30px;">This guide has been customised based on values you\'ve chosen. We hope this helps you convey the value of bitcoin to someone.</p>';
-
-    selectedValues.forEach((value) => {
-      html += `<div style="margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #e5e5e5;">`;
-      html += `<h3 style="color: #1a1a1a; font-family: sans-serif; font-size: 20px; margin-bottom: 15px;">${value.title}</h3>`;
-      html += '<ul style="color: #4a4a4a; font-family: sans-serif; padding-left: 20px;">';
-      value.bulletPoints.forEach((point) => {
-        html += `<li style="margin-bottom: 10px; line-height: 1.6;">${point}</li>`;
-      });
-      html += '</ul></div>';
-    });
-
-    return html;
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
@@ -55,7 +37,6 @@ export function EmailForm({ selectedValues, onSuccess, onCancel }: EmailFormProp
     }
 
     try {
-      const guideContent = formatGuideForEmail(firstName.trim());
       const response = await fetch('/api/send-guide', {
         method: 'POST',
         headers: {
@@ -64,11 +45,7 @@ export function EmailForm({ selectedValues, onSuccess, onCancel }: EmailFormProp
         body: JSON.stringify({
           email,
           firstName: firstName.trim(),
-          guideContent,
-          selectedValuesData: selectedValues.map((v) => ({
-            title: v.title,
-            bulletPoints: v.bulletPoints,
-          })),
+          valueIds: selectedValues.map((v) => v.id),
         }),
       });
 
@@ -76,7 +53,7 @@ export function EmailForm({ selectedValues, onSuccess, onCancel }: EmailFormProp
 
       if (response.ok) {
         setIsSuccess(true);
-        setMessage('Guide sent successfully!');
+        setMessage('Your guide is on its way.');
         setTimeout(() => {
           onSuccess();
         }, 2000);
