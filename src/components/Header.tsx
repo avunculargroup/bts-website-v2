@@ -2,158 +2,92 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import {
-  NavigationMenu,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-} from '@/components/ui/navigation-menu';
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from '@/components/ui/sheet';
+import { usePathname } from 'next/navigation';
+import { useState } from 'react';
 import { Menu } from 'lucide-react';
-import { useState, useEffect } from 'react';
-import { cn } from '@/lib/utils';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Container } from '@/components/Container';
+import { cn } from '@/lib/utils';
 
 const navigationItems = [
-  { href: '/', label: 'Home' },
-  { href: '/#services', label: 'Services' },
+  { href: '/training', label: 'Training' },
+  { href: '/coaching', label: 'Coaching' },
+  { href: '/accountants', label: 'For accountants' },
   { href: '/about', label: 'About' },
-  { href: '/resources', label: 'Resources' },
-  { href: '/events', label: 'Events' },
-  { href: '/calculator', label: 'Calculator' },
 ];
 
+function Wordmark({ onClick }: { onClick?: () => void }) {
+  return (
+    <Link href='/' onClick={onClick} className='flex items-center gap-3 text-[#F4F0E6] hover:text-[#F4F0E6]'>
+      <Image src='/images/logo.svg' alt='' width={30} height={30} />
+      <span className='font-label text-[12px] sm:text-[13px] uppercase tracking-[0.24em]'>
+        Bitcoin Treasury Solutions
+      </span>
+    </Link>
+  );
+}
+
 export function Header() {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 0);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
-    <header
-      className={cn(
-        'sticky top-0 z-50 w-full transition-shadow duration-300',
-        'bg-[#FAFAF8] border-b border-[#E8E6E0]',
-        isScrolled && 'shadow-[0_1px_3px_rgba(26,25,21,0.06),0_1px_2px_rgba(26,25,21,0.04)]'
-      )}
-    >
-      <Container className='flex h-14 items-center justify-between'>
-        {/* Logo */}
-        <Link href='/' className='flex items-center space-x-2.5'>
-          <Image
-            src='/images/logo.svg'
-            alt='Bitcoin Treasury Solutions'
-            width={32}
-            height={32}
-          />
-          <span style={{ fontFamily: 'var(--font-display)' }} className='text-lg font-semibold text-[#1A1915]'>
-            Bitcoin Treasury Solutions
-          </span>
-        </Link>
+    <header className='sticky top-0 z-50 w-full bg-[#0D0D0E]/95 backdrop-blur border-b border-[#2C2A25]'>
+      <Container className='flex h-16 items-center justify-between gap-6'>
+        <Wordmark />
 
-        {/* Desktop Navigation */}
-        <NavigationMenu className='hidden md:flex' role='navigation' aria-label='Main navigation'>
-          <NavigationMenuList className='flex items-center space-x-1 m-0'>
-            {navigationItems.map((item) => (
-              <NavigationMenuItem key={item.href}>
-                <NavigationMenuLink asChild>
-                  <Link
-                    href={item.href}
-                    className={cn(
-                      'relative inline-flex items-center justify-center px-3 py-2 text-sm font-medium',
-                      'text-[#6B6860] hover:text-[#1A1915] rounded-md transition-colors duration-150',
-                      'after:absolute after:bottom-0 after:left-3 after:right-3 after:h-0.5',
-                      'after:bg-[#C9A84C] after:scale-x-0 hover:after:scale-x-100',
-                      'after:transition-transform after:duration-200 after:origin-left',
-                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A84C] focus-visible:ring-offset-2'
-                    )}
-                    style={{ fontFamily: 'var(--font-body)' }}
-                  >
-                    {item.label}
-                  </Link>
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-            ))}
-          </NavigationMenuList>
-        </NavigationMenu>
-
-        {/* CTA Button */}
-        <div className='hidden md:flex items-center'>
-          <Link
-            href='/contact'
-            className='inline-flex items-center justify-center px-5 py-2 rounded-lg text-sm font-medium transition-colors duration-100 active:scale-[0.98]'
-            style={{
-              fontFamily: 'var(--font-body)',
-              backgroundColor: 'var(--color-gold)',
-              color: 'var(--color-text-primary)',
-            }}
-            onMouseOver={(e) => { e.currentTarget.style.backgroundColor = 'var(--color-gold-dark)'; }}
-            onMouseOut={(e) => { e.currentTarget.style.backgroundColor = 'var(--color-gold)'; }}
-          >
-            Contact us
+        <nav className='hidden lg:flex items-center gap-8' aria-label='Main navigation'>
+          {navigationItems.map((item) => {
+            const active = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                className={cn(
+                  'font-label text-[11px] uppercase tracking-[0.22em] transition-colors',
+                  active ? 'text-[#F5D67A]' : 'text-[#BDB7AA] hover:text-[#F4F0E6]'
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+          <Link href='/contact' className='btn-gold !min-h-[40px] !px-5 !text-[14px]'>
+            Book a call
           </Link>
-        </div>
+        </nav>
 
-        {/* Mobile Menu */}
-        <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+        <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
             <button
-              className='md:hidden p-2 rounded-md text-[#6B6860] hover:text-[#1A1915] hover:bg-[#F4F4F1] transition-colors'
+              className='lg:hidden p-2 -mr-2 text-[#BDB7AA] hover:text-[#F4F0E6]'
               aria-label='Open navigation menu'
             >
-              <Menu className='h-5 w-5' strokeWidth={1.5} />
+              <Menu className='h-6 w-6' strokeWidth={1.5} />
             </button>
           </SheetTrigger>
-          <SheetContent side='right' className='w-[300px] sm:w-[380px] bg-[#FAFAF8] border-l border-[#E8E6E0]'>
+          <SheetContent side='right' className='w-[300px] sm:w-[360px] bg-[#0D0D0E] border-l border-[#2C2A25] text-[#F4F0E6]'>
             <SheetHeader>
-              <SheetTitle className='text-left'>
-                <Link href='/' onClick={() => setIsMobileMenuOpen(false)} className='flex items-center space-x-2'>
-                  <Image src='/images/logo.svg' alt='BTS Logo' width={28} height={28} />
-                  <span style={{ fontFamily: 'var(--font-display)' }} className='text-base font-semibold text-[#1A1915]'>
-                    Bitcoin Treasury Solutions
-                  </span>
-                </Link>
+              <SheetTitle className='text-left text-[#F4F0E6]'>
+                <Wordmark onClick={() => setOpen(false)} />
               </SheetTitle>
             </SheetHeader>
-            <nav className='flex flex-col space-y-1 mt-6 px-2'>
-              {navigationItems.map((item) => (
+            <nav className='flex flex-col mt-6 px-4' aria-label='Mobile navigation'>
+              {[...navigationItems, { href: '/research', label: 'Research' }].map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className='text-sm font-medium text-[#6B6860] hover:text-[#1A1915] hover:bg-[#F4F4F1] rounded-md px-3 py-2.5 transition-colors'
-                  style={{ fontFamily: 'var(--font-body)' }}
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onClick={() => setOpen(false)}
+                  aria-current={pathname === item.href ? 'page' : undefined}
+                  className='font-label text-[12px] uppercase tracking-[0.22em] text-[#BDB7AA] hover:text-[#F4F0E6] py-4 border-b border-[#2C2A25]'
                 >
                   {item.label}
                 </Link>
               ))}
-              <div className='pt-4 mt-2 border-t border-[#E8E6E0] px-1'>
-                <Link
-                  href='/contact'
-                  className='flex items-center justify-center w-full px-5 py-2.5 rounded-lg text-sm font-medium transition-colors duration-100'
-                  style={{
-                    fontFamily: 'var(--font-body)',
-                    backgroundColor: 'var(--color-gold)',
-                    color: 'var(--color-text-primary)',
-                  }}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  Contact us
-                </Link>
-              </div>
+              <Link href='/contact' onClick={() => setOpen(false)} className='btn-gold mt-8'>
+                Book a call
+              </Link>
             </nav>
           </SheetContent>
         </Sheet>

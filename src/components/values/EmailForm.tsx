@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
 import { type Value } from '@/lib/values-data';
+import { DiamondRule } from '@/components/po/DiamondRule';
 
 interface EmailFormProps {
   selectedValues: Value[];
@@ -10,30 +11,16 @@ interface EmailFormProps {
   onCancel: () => void;
 }
 
-export function EmailForm({ selectedValues, onSuccess, onCancel }: EmailFormProps) {
+export function EmailForm({
+  selectedValues,
+  onSuccess,
+  onCancel,
+}: EmailFormProps) {
   const [email, setEmail] = useState('');
   const [firstName, setFirstName] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [message, setMessage] = useState('');
   const [isSuccess, setIsSuccess] = useState(false);
-
-  const formatGuideForEmail = (firstName: string) => {
-    let html = '<h2 style="color: #1a1a1a; font-family: sans-serif; margin-bottom: 20px;">Bitcoin Through Values - Your Personalised Guide</h2>';
-    html += `<p style="color: #4a4a4a; font-family: sans-serif; margin-bottom: 20px;">Dear ${firstName},</p>`;
-    html += '<p style="color: #4a4a4a; font-family: sans-serif; margin-bottom: 30px;">This guide has been customised based on values you\'ve chosen. We hope this helps you convey the value of bitcoin to someone.</p>';
-
-    selectedValues.forEach((value) => {
-      html += `<div style="margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #e5e5e5;">`;
-      html += `<h3 style="color: #1a1a1a; font-family: sans-serif; font-size: 20px; margin-bottom: 15px;">${value.title}</h3>`;
-      html += '<ul style="color: #4a4a4a; font-family: sans-serif; padding-left: 20px;">';
-      value.bulletPoints.forEach((point) => {
-        html += `<li style="margin-bottom: 10px; line-height: 1.6;">${point}</li>`;
-      });
-      html += '</ul></div>';
-    });
-
-    return html;
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -55,7 +42,6 @@ export function EmailForm({ selectedValues, onSuccess, onCancel }: EmailFormProp
     }
 
     try {
-      const guideContent = formatGuideForEmail(firstName.trim());
       const response = await fetch('/api/send-guide', {
         method: 'POST',
         headers: {
@@ -64,11 +50,7 @@ export function EmailForm({ selectedValues, onSuccess, onCancel }: EmailFormProp
         body: JSON.stringify({
           email,
           firstName: firstName.trim(),
-          guideContent,
-          selectedValuesData: selectedValues.map((v) => ({
-            title: v.title,
-            bulletPoints: v.bulletPoints,
-          })),
+          valueIds: selectedValues.map(v => v.id),
         }),
       });
 
@@ -76,10 +58,10 @@ export function EmailForm({ selectedValues, onSuccess, onCancel }: EmailFormProp
 
       if (response.ok) {
         setIsSuccess(true);
-        setMessage('Guide sent successfully!');
+        setMessage('Your guide is on its way.');
         setTimeout(() => {
           onSuccess();
-        }, 2000);
+        }, 3500);
       } else {
         setMessage(data.error || 'Failed to send guide. Please try again.');
       }
@@ -100,7 +82,7 @@ export function EmailForm({ selectedValues, onSuccess, onCancel }: EmailFormProp
       />
 
       {/* Modal */}
-      <div className='relative bg-white rounded-lg shadow-xl max-w-md w-full mx-4 p-8'>
+      <div className='relative bg-white rounded-[2px] shadow-xl max-w-md w-full mx-4 p-8'>
         {/* Close Button */}
         <button
           onClick={onCancel}
@@ -112,73 +94,103 @@ export function EmailForm({ selectedValues, onSuccess, onCancel }: EmailFormProp
 
         {/* Content */}
         <div>
-          <h2 className='text-2xl font-bold text-primary-900 font-display mb-4'>
-            Email Your Guide
-          </h2>
-          <p className='text-primary-700 font-body mb-6'>
-            Enter your email address to receive your personalised Bitcoin Through Values guide.
-          </p>
-
           {!isSuccess ? (
-            <form onSubmit={handleSubmit} className='space-y-4'>
-              <div>
-                <label htmlFor='firstName' className='block text-sm font-medium text-primary-900 mb-2'>
-                  First Name <span className='text-red-500'>*</span>
-                </label>
-                <input
-                  type='text'
-                  id='firstName'
-                  value={firstName}
-                  onChange={(e) => setFirstName(e.target.value)}
-                  placeholder='Your first name'
-                  required
-                  className='w-full px-4 py-3 border border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent font-body'
-                  disabled={isSubmitting}
-                />
-              </div>
-              <div>
-                <label htmlFor='email' className='block text-sm font-medium text-primary-900 mb-2'>
-                  Email Address <span className='text-red-500'>*</span>
-                </label>
-                <input
-                  type='email'
-                  id='email'
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder='your.email@example.com'
-                  required
-                  className='w-full px-4 py-3 border border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent font-body'
-                  disabled={isSubmitting}
-                />
-              </div>
+            <>
+              <h2 className='text-2xl font-bold text-[#1A1915] font-display mb-4'>
+                Email Your Guide
+              </h2>
+              <p className='text-[#4A4740] font-body mb-6'>
+                Enter your email address to receive your personalised Bitcoin
+                Through Values guide.
+              </p>
+              <form onSubmit={handleSubmit} className='space-y-4'>
+                <div>
+                  <label
+                    htmlFor='firstName'
+                    className='block text-sm font-medium text-[#1A1915] mb-2'
+                  >
+                    First Name <span className='text-red-500'>*</span>
+                  </label>
+                  <input
+                    type='text'
+                    id='firstName'
+                    value={firstName}
+                    onChange={e => setFirstName(e.target.value)}
+                    placeholder='Your first name'
+                    required
+                    className='w-full px-4 py-3 border border-[#E8E3D6] rounded-[2px] focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:border-transparent font-body'
+                    disabled={isSubmitting}
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor='email'
+                    className='block text-sm font-medium text-[#1A1915] mb-2'
+                  >
+                    Email Address <span className='text-red-500'>*</span>
+                  </label>
+                  <input
+                    type='email'
+                    id='email'
+                    value={email}
+                    onChange={e => setEmail(e.target.value)}
+                    placeholder='your.email@example.com'
+                    required
+                    className='w-full px-4 py-3 border border-[#E8E3D6] rounded-[2px] focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:border-transparent font-body'
+                    disabled={isSubmitting}
+                  />
+                </div>
 
-              <button
-                type='submit'
-                disabled={isSubmitting}
-                className='w-full bg-accent-500 text-white py-3 px-6 rounded-lg font-semibold hover:bg-accent-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer font-display text-base focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2'
-              >
-                {isSubmitting ? 'Sending...' : 'Send Guide'}
-              </button>
-            </form>
+                <button
+                  type='submit'
+                  disabled={isSubmitting}
+                  className='w-full bg-[#0D0D0E] text-[#F5D67A] py-3 px-6 rounded-[2px] font-semibold hover:bg-[#1D1B17] transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer font-body text-base focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2'
+                >
+                  {isSubmitting ? 'Sending...' : 'Send Guide'}
+                </button>
+              </form>
+            </>
           ) : (
-            <div className='text-center'>
-              <div className='w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4'>
-                <svg className='w-8 h-8 text-green-600' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-                  <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M5 13l4 4L19 7' />
+            <div className='text-center py-2' role='status'>
+              {/* Gold diamond mark, echoing the diamond rules on the site and in the emails */}
+              <div
+                className='relative mx-auto mb-7 mt-3 flex h-16 w-16 items-center justify-center'
+                aria-hidden='true'
+              >
+                <span className='absolute inset-[9px] rotate-45 border border-[#C9A84C] bg-[#F4F1E8]' />
+                <span className='absolute inset-[15px] rotate-45 border border-[#C9A84C]/40' />
+                <svg
+                  className='relative h-5 w-5 text-[#7A5F20]'
+                  fill='none'
+                  stroke='currentColor'
+                  viewBox='0 0 24 24'
+                >
+                  <path
+                    strokeLinecap='square'
+                    strokeLinejoin='miter'
+                    strokeWidth={1.5}
+                    d='M5.5 12.5l4 4 9-9'
+                  />
                 </svg>
               </div>
-              <p className='text-green-600 font-semibold'>Guide sent successfully!</p>
+              <p className='font-label text-[11px] uppercase tracking-[0.26em] text-[#7A5F20] mb-3'>
+                Sent
+              </p>
+              <h2 className='font-display font-medium text-[28px] leading-tight text-[#1A1915] mb-3'>
+                Your guide is on its way
+              </h2>
+              <p className='text-[15px] text-[#4A4740] font-body mb-0'>
+                It should reach {email} in the next few minutes.
+              </p>
+              <DiamondRule width='sm' className='mt-7 justify-center' />
             </div>
           )}
 
           {message && !isSuccess && (
-            <p className={`mt-4 text-sm ${message.includes('successfully') ? 'text-green-600' : 'text-red-600'}`}>
-              {message}
-            </p>
+            <p className='mt-4 text-sm text-[#A33A3A]'>{message}</p>
           )}
         </div>
       </div>
     </div>
   );
 }
-

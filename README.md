@@ -15,17 +15,19 @@
 
 ## 📖 About This Project
 
-This is a production-ready corporate website for **Bitcoin Treasury Solutions (BTS)**, a Melbourne-based company providing structured Bitcoin education and consulting services for Australia's professionals. The site showcases modern web development practices, accessibility-first design, and features specifically tailored for Bitcoin-related businesses.
+This is the website for **Bitcoin Treasury Solutions (BTS)**, a Melbourne-based business that runs corporate Bitcoin training and executive coaching. Bitcoin Treasury Solutions is a business name of Avuncular Group Pty Ltd, ABN 82 683 088 173.
 
 ### 🏢 About Bitcoin Treasury Solutions
 
-Bitcoin Treasury Solutions empowers investors aged 35 and over to explore Bitcoin as part of a diversified investment strategy. Founded by Carri and Chris in Melbourne, BTS offers:
+BTS works with Australian companies, SMEs and accounting firms. Founded by Carri Crawford and Chris Pollard, it offers:
 
-- 🎓 **Training Programs** - Tailored Bitcoin education for SMEs, public companies, and community groups
-- 💼 **Consulting Services** - One-on-one coaching for personalised Bitcoin integration strategies
-- 📅 **Public Events** - Small-group workshops in Melbourne for curious investors
+- 🎓 **In-house training** - In-person sessions for finance teams and boards, tailored to each organisation
+- 💼 **Executive coaching** - One-on-one and small-group sessions for directors and senior leaders
+- 🗂️ **Policy facilitation** - Facilitated sessions where a Bitcoin treasury policy is drafted
 
-We believe in building trust through face-to-face connections and providing honest, clear education without hype or false promises.
+BTS teaches. It sells no product and gives no financial advice. The site also carries a sign-up for The Treasury Note and a small waitlist for the Minute alpha.
+
+See [DESIGN_BRIEF.md](./DESIGN_BRIEF.md) for the Private office design and [TONE_AND_LANGUAGE.md](./TONE_AND_LANGUAGE.md) for copy rules.
 
 ---
 
@@ -43,25 +45,6 @@ We believe in building trust through face-to-face connections and providing hone
 - **🎥 Video Integration** - YouTube video modal with privacy-enhanced embeds
 
 ### 💎 Extractable Features
-
-#### 🧮 Bitcoin CAGR Calculator
-
-A comprehensive calculator suite perfect for Bitcoin-related websites:
-
-- **Historic CAGR Calculator** - Calculate Bitcoin's historical compound annual growth rate
-- **Future Projection Calculator** - Project future Bitcoin values based on different CAGR scenarios
-- **Tax Scenario Analysis** - Australian tax calculations for Bitcoin investments
-- **Asset Comparison** - Compare Bitcoin performance against traditional assets
-- **Interactive Charts** - Beautiful Recharts visualizations
-- **PDF Export** - Generate and download calculation reports
-
-**Location:** `src/app/calculator/` and `src/components/calculator/`
-
-**Key Files:**
-- `HistoricCAGRCalculator.tsx` - Historical performance analysis
-- `FutureProjectionCalculator.tsx` - Future value projections
-- `TaxScenarioPanel.tsx` - Australian tax calculations
-- `PriceChart.tsx` - Interactive price charts
 
 #### 💝 Bitcoin Through Values
 
@@ -94,7 +77,6 @@ An innovative feature that helps users understand Bitcoin through their personal
 
 ### Key Libraries
 
-- **📊 [Recharts](https://recharts.org/)** - Charting library for calculator visualizations
 - **📝 [React Hook Form](https://react-hook-form.com/)** - Performant form handling
 - **✅ [Zod](https://zod.dev/)** - Schema validation
 - **🎨 [Lucide React](https://lucide.dev/)** - Beautiful icon library
@@ -142,7 +124,8 @@ Create a `.env.local` file in the root directory:
 # Mailjet API (for contact forms and newsletter)
 MAILJET_API_KEY=your_mailjet_api_key
 MAILJET_SECRET_KEY=your_mailjet_secret_key
-MAILJET_LIST_ID=your_mailjet_list_id
+MAILJET_LIST_ID=your_mailjet_list_id            # The Treasury Note list
+MAILJET_MINUTE_LIST_ID=your_minute_waitlist_list_id  # Minute alpha waitlist
 
 # CoinGecko API (optional, for Bitcoin price data)
 COINGECKO_API_KEY=your_coingecko_api_key
@@ -175,22 +158,22 @@ npm run start
 bts-website-v2/
 ├── src/
 │   ├── app/                    # Next.js App Router pages
-│   │   ├── calculator/         # 🧮 Bitcoin Calculator feature
-│   │   ├── values/             # 💝 Bitcoin Through Values feature
-│   │   ├── about/              # About page
-│   │   ├── contact/            # Contact page
-│   │   ├── resources/          # Resources page
-│   │   ├── events/             # Events page
-│   │   └── api/                # API routes
-│   ├── components/             # React components
-│   │   ├── calculator/         # Calculator components
+│   │   ├── training/           # In-house training
+│   │   ├── coaching/           # Executive coaching
+│   │   ├── accountants/        # For accounting firms
+│   │   ├── about/              # About and directors
+│   │   ├── research/           # Reports, videos and FAQ
+│   │   ├── contact/            # Enquiry form and details
+│   │   ├── values/             # 💝 Bitcoin through values guide
+│   │   └── api/                # API routes (Mailjet)
+│   ├── components/
+│   │   ├── po/                 # Private office components (forms, rules, mastheads)
 │   │   ├── values/             # Values feature components
 │   │   └── ui/                 # shadcn/ui components
-│   └── lib/                    # Utility functions and data
-│       ├── calculator/         # Calculator logic (CAGR, tax, etc.)
-│       └── bitcoin-price-api.ts # Bitcoin price API integration
+│   └── lib/                    # Site facts, FAQ, structured data, llms.txt
 ├── public/                     # Static assets
-├── STYLING.md                  # 📚 Comprehensive design system documentation
+├── DESIGN_BRIEF.md             # Private office design
+├── TONE_AND_LANGUAGE.md        # Copy rules
 └── README.md                   # This file
 ```
 
@@ -217,33 +200,6 @@ See [`STYLING.md`](./STYLING.md) for complete design system documentation.
 
 ## 🔧 Extracting Features
 
-### Extracting the Calculator
-
-The Bitcoin CAGR Calculator is fully self-contained and can be extracted to any Next.js project:
-
-1. **Copy Calculator Components:**
-   ```bash
-   # Copy calculator components
-   cp -r src/components/calculator/ your-project/src/components/
-   cp -r src/app/calculator/ your-project/src/app/
-   ```
-
-2. **Copy Calculator Logic:**
-   ```bash
-   # Copy calculator utilities
-   cp -r src/lib/calculator/ your-project/src/lib/
-   cp src/lib/bitcoin-price-api.ts your-project/src/lib/
-   ```
-
-3. **Install Dependencies:**
-   ```bash
-   npm install recharts html2canvas jspdf
-   ```
-
-4. **Update Routes:**
-   - Add calculator route to your app router
-   - Update API routes if needed
-
 ### Extracting Bitcoin Through Values
 
 The Values feature is also fully extractable:
@@ -265,7 +221,6 @@ The Values feature is also fully extractable:
 
 - **[STYLING.md](./STYLING.md)** - Complete design system documentation
 - **[STYLING_QUICK_REFERENCE.md](./STYLING_QUICK_REFERENCE.md)** - Quick styling reference
-- **[CALCULATOR.md](./CALCULATOR.md)** - Calculator feature documentation
 - **[FEATURE_VALUES_PLAN.md](./FEATURE_VALUES_PLAN.md)** - Values feature documentation
 
 ---

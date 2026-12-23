@@ -11,6 +11,14 @@ const nextConfig: NextConfig = {
     ],
     formats: ['image/avif', 'image/webp'],
   },
+  async redirects() {
+    return [
+      { source: '/events', destination: '/training', permanent: true },
+      { source: '/events/:path*', destination: '/training', permanent: true },
+      { source: '/resources', destination: '/research', permanent: true },
+      { source: '/calculator', destination: '/research', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
