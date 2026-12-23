@@ -36,6 +36,8 @@ const jetbrainsMono = localFont({
   src: [{ path: './fonts/jetbrains-mono-latin.woff2', weight: '400 500', style: 'normal' }],
   variable: '--font-jetbrains',
   display: 'swap',
+  // Only used for code in research articles, so not preloaded on every page.
+  preload: false,
 });
 
 export const metadata: Metadata = {
