@@ -1,18 +1,20 @@
 import fs from 'fs';
 import path from 'path';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { Container } from '@/components/Container';
 import { MarkdownRenderer } from '@/components/MarkdownRenderer';
 
 export const dynamic = 'force-static';
 
-export const metadata: Metadata = {
-  title: 'Terms of Service',
-  description: 'Terms of Service for Bitcoin Treasury Solutions - Read our terms and conditions for using our services.',
-  alternates: {
-    canonical: '/terms',
-  },
-};
+export const metadata: Metadata = pageMetadata({
+  path: '/terms',
+  title: 'Terms of service',
+  description:
+    'The terms that apply when you use the Bitcoin Treasury Solutions website and its forms, including enquiries and email sign-ups.',
+  image: 'home',
+  imageAlt: 'Bitcoin Treasury Solutions',
+});
 
 export default function TermsOfServicePage() {
   const termsPath = path.join(process.cwd(), 'TERMS_OF_SERVICE.md');

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Container } from '@/components/Container';
@@ -7,12 +8,14 @@ import { Eyebrow } from '@/components/po/Eyebrow';
 import { DiamondRule } from '@/components/po/DiamondRule';
 import { generateBreadcrumbSchema } from '@/lib/structured-data';
 
-export const metadata: Metadata = {
-  title: 'About',
+export const metadata: Metadata = pageMetadata({
+  path: '/about',
+  title: 'About Carri Crawford and Chris Pollard',
   description:
-    'Bitcoin Treasury Solutions is a Melbourne-based Bitcoin education business run by Carri Crawford and Chris Pollard. Independent, in person, and nothing to sell.',
-  alternates: { canonical: '/about' },
-};
+    "Bitcoin Treasury Solutions is a Melbourne Bitcoin education business run by Carri Crawford and Chris Pollard. Independent, in person, and no financial advice.",
+  image: 'about',
+  imageAlt: 'Two directors, one subject, and nothing to sell.',
+});
 
 const principles = [
   {

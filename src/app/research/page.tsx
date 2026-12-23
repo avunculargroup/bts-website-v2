@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
@@ -10,12 +11,14 @@ import { NoteAndMinute } from '@/components/po/NoteAndMinute';
 import { faqData } from '@/lib/faq';
 import { generateBreadcrumbSchema, generateVideoSchema } from '@/lib/structured-data';
 
-export const metadata: Metadata = {
-  title: 'Research',
+export const metadata: Metadata = pageMetadata({
+  path: '/research',
+  title: 'Bitcoin research and FAQ',
   description:
-    'Reports, videos and answers to common questions about Bitcoin, gathered by Bitcoin Treasury Solutions for finance leaders and their teams.',
-  alternates: { canonical: '/research' },
-};
+    "Reports, videos and answers to common questions about Bitcoin, gathered by Bitcoin Treasury Solutions for finance leaders, boards and their teams.",
+  image: 'research',
+  imageAlt: 'Reading for the people who answer for the decision.',
+});
 
 const reading = [
   {
