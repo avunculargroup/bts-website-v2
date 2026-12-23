@@ -73,7 +73,9 @@ export async function POST(request: NextRequest) {
       <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:8px 0 24px;">
         ${sections}
       </table>
-      <div style="padding:28px 0 8px;">${diamondRule('left')}</div>
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:16px 0 20px;">
+        <tr><td style="padding:0;">${diamondRule('left')}</td></tr>
+      </table>
       ${paragraph(
         'If your board or finance team would like to go further, we run in-house training and executive coaching, tailored to your organisation.'
       )}

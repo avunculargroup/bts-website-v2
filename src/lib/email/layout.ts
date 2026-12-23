@@ -28,15 +28,16 @@ const sans = "'DM Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif
 
 export const emailStyles = { colours: c, serif, label, sans };
 
-/** Gold rule with a diamond in the middle. */
+/** Gold rule with a diamond in the middle. Lines and diamond share one row, vertically centred. */
 export function diamondRule(align: 'center' | 'left' = 'center') {
-  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="${align}" style="margin:${
-    align === 'center' ? '0 auto' : '0'
-  };">
+  const line = `<td style="width:48px;vertical-align:middle;padding:0;"><div style="height:1px;line-height:1px;font-size:0;background:${c.gold};">&nbsp;</div></td>`;
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0"${
+    align === 'center' ? ' align="center"' : ''
+  } style="border-collapse:collapse;${align === 'center' ? 'margin:0 auto;' : 'margin:0;'}">
     <tr>
-      <td style="width:48px;border-top:1px solid ${c.gold};font-size:0;line-height:0;">&nbsp;</td>
-      <td style="padding:0 10px;color:${c.gold};font-size:9px;line-height:9px;">&#9670;</td>
-      <td style="width:48px;border-top:1px solid ${c.gold};font-size:0;line-height:0;">&nbsp;</td>
+      ${line}
+      <td style="vertical-align:middle;padding:0 10px;color:${c.gold};font-size:10px;line-height:10px;mso-line-height-rule:exactly;">&#9670;</td>
+      ${line}
     </tr>
   </table>`;
 }
@@ -110,9 +111,18 @@ export function renderEmail({ preheader = '', content, publicFooter = true }: La
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light only">
+    <meta name="format-detection" content="telephone=no, address=no, email=no, date=no">
+    <style>
+      a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; }
+      u + #body a { color: inherit; text-decoration: none; }
+      @media (max-width: 600px) {
+        .po-content { padding: 28px 22px 24px !important; }
+        .po-footer { padding: 22px 22px !important; }
+      }
+    </style>
     <title>Bitcoin Treasury Solutions</title>
   </head>
-  <body style="margin:0;padding:0;background:${c.parchment};">
+  <body id="body" style="margin:0;padding:0;background:${c.parchment};">
     <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${escapeHtml(preheader)}</div>
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:${c.parchment};">
       <tr>
@@ -121,6 +131,7 @@ export function renderEmail({ preheader = '', content, publicFooter = true }: La
             <tr>
               <td align="center" style="background:${c.charcoal};padding:32px 24px 28px;border-radius:2px 2px 0 0;">
                 <a href="${SITE_URL}" style="text-decoration:none;">
+                  <img src="${SITE_URL}/images/email/logo.png" width="44" height="44" alt="" style="display:block;margin:0 auto 14px;border:0;outline:none;">
                   <span style="font-family:${label};font-size:12px;letter-spacing:0.28em;text-transform:uppercase;color:${c.onDark};">Bitcoin Treasury Solutions</span>
                 </a>
                 <div style="height:18px;line-height:18px;font-size:0;">&nbsp;</div>
@@ -128,12 +139,12 @@ export function renderEmail({ preheader = '', content, publicFooter = true }: La
               </td>
             </tr>
             <tr>
-              <td style="background:${c.cream};padding:40px 40px 32px;border-left:1px solid ${c.border};border-right:1px solid ${c.border};">
+              <td class="po-content" style="background:${c.cream};padding:40px 40px 32px;border-left:1px solid ${c.border};border-right:1px solid ${c.border};">
                 ${content}
               </td>
             </tr>
             <tr>
-              <td style="background:${c.charcoal};padding:24px 40px;border-radius:0 0 2px 2px;">
+              <td class="po-footer" style="background:${c.charcoal};padding:24px 40px;border-radius:0 0 2px 2px;">
                 ${footer}
               </td>
             </tr>
