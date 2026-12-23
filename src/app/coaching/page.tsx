@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { Container } from '@/components/Container';
 import { Masthead } from '@/components/po/Masthead';
 import { Eyebrow } from '@/components/po/Eyebrow';
@@ -7,12 +8,14 @@ import { EnquiryForm } from '@/components/po/EnquiryForm';
 import { generateBreadcrumbSchema } from '@/lib/structured-data';
 import { site } from '@/lib/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: '/coaching',
   title: 'Executive coaching on Bitcoin',
   description:
-    'One-on-one and small-group coaching on Bitcoin for directors and senior leaders, with Carri Crawford and Chris Pollard. Private, at your pace.',
-  alternates: { canonical: '/coaching' },
-};
+    "One-on-one and small-group coaching on Bitcoin for directors and senior leaders, with Carri Crawford and Chris Pollard. Private, in person and at your pace.",
+  image: 'coaching',
+  imageAlt: 'A private place to work through Bitcoin.',
+});
 
 const reasons = [
   {

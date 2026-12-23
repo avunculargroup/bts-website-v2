@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import { Container } from '@/components/Container';
 import { Masthead } from '@/components/po/Masthead';
@@ -8,12 +9,14 @@ import { EnquiryForm } from '@/components/po/EnquiryForm';
 import { generateBreadcrumbSchema } from '@/lib/structured-data';
 import { site } from '@/lib/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: '/training',
   title: 'In-house Bitcoin training',
   description:
-    'In-person Bitcoin training for finance teams and boards, tailored to your organisation. Fundamentals, custody, accounting and governance, with Australian sources.',
-  alternates: { canonical: '/training' },
-};
+    "In-person Bitcoin training for finance teams and boards, tailored to your organisation: how it works, custody, accounting and governance in Australia.",
+  image: 'training',
+  imageAlt: 'Training built around your finance team.',
+});
 
 const topics = [
   {

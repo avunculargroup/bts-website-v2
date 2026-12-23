@@ -22,7 +22,7 @@ export const site = {
   email: 'enquiry@btreasury.com.au',
   bookingUrl: 'https://calendly.com/carri27/30min',
   logo: `${SITE_URL}/images/logo.svg`,
-  ogImage: '/images/open-graph-v2.png',
+  ogImage: '/images/og/home.png',
   locale: 'en-AU',
   address: {
     streetAddress: '585 Little Collins Street, Suite 513',

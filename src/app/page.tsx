@@ -1,4 +1,6 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import { pageMetadata } from '@/lib/seo';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import { Container } from '@/components/Container';
@@ -7,6 +9,15 @@ import { Eyebrow } from '@/components/po/Eyebrow';
 import { Quote } from '@/components/po/Quote';
 import { NoteAndMinute } from '@/components/po/NoteAndMinute';
 import { HomePageStructuredData } from '@/components/HomePageStructuredData';
+
+export const metadata: Metadata = pageMetadata({
+  path: '/',
+  title: 'Corporate Bitcoin training and coaching | Bitcoin Treasury Solutions',
+  description:
+    'In-house Bitcoin training and executive coaching for Australian companies, SMEs and accounting firms. Independent, tailored to each organisation, in person.',
+  image: 'home',
+  imageAlt: 'Bitcoin, explained in your boardroom.',
+});
 
 const principles = [
   { title: 'In person', body: 'At your offices in Melbourne, or interstate on request.' },

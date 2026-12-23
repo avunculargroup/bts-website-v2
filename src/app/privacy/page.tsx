@@ -1,15 +1,18 @@
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { Container } from '@/components/Container';
 import { MarkdownRenderer } from '@/components/MarkdownRenderer';
 import { readFile } from 'fs/promises';
 import { join } from 'path';
 
-export const metadata = {
-  title: 'Privacy Policy',
-  description: 'Privacy Policy for Bitcoin Treasury Solutions - Learn how we collect, use, and protect your personal information.',
-  alternates: {
-    canonical: '/privacy',
-  },
-};
+export const metadata: Metadata = pageMetadata({
+  path: '/privacy',
+  title: 'Privacy policy',
+  description:
+    'How Bitcoin Treasury Solutions collects, uses and protects the personal information you give us through this website, our forms and our emails.',
+  image: 'home',
+  imageAlt: 'Bitcoin Treasury Solutions',
+});
 
 async function getPrivacyPolicy() {
   const filePath = join(process.cwd(), 'PRIVACY.md');

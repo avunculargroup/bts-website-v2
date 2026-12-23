@@ -71,7 +71,7 @@ export default function ValuesPage() {
 
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: 'Home', url: '/' },
-    { name: 'Bitcoin Through Values', url: '/values' },
+    { name: 'Bitcoin through values', url: '/values' },
   ]);
 
   return (
