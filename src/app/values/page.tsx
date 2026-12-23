@@ -92,7 +92,7 @@ export default function ValuesPage() {
       <section className='py-16 lg:py-24 bg-white'>
         <Container>
           <div className='max-w-6xl mx-auto'>
-            <h2 className='text-3xl sm:text-4xl font-bold text-primary-900 font-display mb-8 text-center'>
+            <h2 className='text-3xl sm:text-4xl font-bold text-[#1A1915] font-display mb-8 text-center'>
               Select Values That Matter
             </h2>
 
@@ -106,7 +106,7 @@ export default function ValuesPage() {
             <div className='space-y-8'>
               {Object.entries(valuesByCategory).map(([category, categoryValues]) => (
                 <div key={category}>
-                  <h3 className='text-xl font-semibold text-primary-800 font-display mb-4'>
+                  <h3 className='text-xl font-semibold text-[#2A2822] font-display mb-4'>
                     {category}
                   </h3>
                   <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4'>
@@ -128,7 +128,7 @@ export default function ValuesPage() {
 
       {/* Guide Display Section */}
       {generatedGuide && (
-        <section id='guide-display' className='py-16 lg:py-24 bg-primary-50'>
+        <section id='guide-display' className='py-16 lg:py-24 bg-[#FAFAF8]'>
           <Container>
             <div className='max-w-4xl mx-auto'>
               <GuideDisplay

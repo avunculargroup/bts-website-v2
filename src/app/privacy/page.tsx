@@ -26,7 +26,7 @@ export default async function PrivacyPage() {
         <div className='max-w-4xl mx-auto'>
           {/* Page Header */}
           <div className='text-center mb-16'>
-            <h1 className='text-4xl sm:text-5xl lg:text-6xl font-bold text-primary-900 font-display mb-6'>
+            <h1 className='text-4xl sm:text-5xl lg:text-6xl font-bold text-[#1A1915] font-display mb-6'>
               Privacy Policy
             </h1>
           </div>

@@ -100,7 +100,7 @@ export function EmailForm({ selectedValues, onSuccess, onCancel }: EmailFormProp
       />
 
       {/* Modal */}
-      <div className='relative bg-white rounded-lg shadow-xl max-w-md w-full mx-4 p-8'>
+      <div className='relative bg-white rounded-[2px] shadow-xl max-w-md w-full mx-4 p-8'>
         {/* Close Button */}
         <button
           onClick={onCancel}
@@ -112,17 +112,17 @@ export function EmailForm({ selectedValues, onSuccess, onCancel }: EmailFormProp
 
         {/* Content */}
         <div>
-          <h2 className='text-2xl font-bold text-primary-900 font-display mb-4'>
+          <h2 className='text-2xl font-bold text-[#1A1915] font-display mb-4'>
             Email Your Guide
           </h2>
-          <p className='text-primary-700 font-body mb-6'>
+          <p className='text-[#4A4740] font-body mb-6'>
             Enter your email address to receive your personalised Bitcoin Through Values guide.
           </p>
 
           {!isSuccess ? (
             <form onSubmit={handleSubmit} className='space-y-4'>
               <div>
-                <label htmlFor='firstName' className='block text-sm font-medium text-primary-900 mb-2'>
+                <label htmlFor='firstName' className='block text-sm font-medium text-[#1A1915] mb-2'>
                   First Name <span className='text-red-500'>*</span>
                 </label>
                 <input
@@ -132,12 +132,12 @@ export function EmailForm({ selectedValues, onSuccess, onCancel }: EmailFormProp
                   onChange={(e) => setFirstName(e.target.value)}
                   placeholder='Your first name'
                   required
-                  className='w-full px-4 py-3 border border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent font-body'
+                  className='w-full px-4 py-3 border border-[#E8E3D6] rounded-[2px] focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:border-transparent font-body'
                   disabled={isSubmitting}
                 />
               </div>
               <div>
-                <label htmlFor='email' className='block text-sm font-medium text-primary-900 mb-2'>
+                <label htmlFor='email' className='block text-sm font-medium text-[#1A1915] mb-2'>
                   Email Address <span className='text-red-500'>*</span>
                 </label>
                 <input
@@ -147,7 +147,7 @@ export function EmailForm({ selectedValues, onSuccess, onCancel }: EmailFormProp
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder='your.email@example.com'
                   required
-                  className='w-full px-4 py-3 border border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent font-body'
+                  className='w-full px-4 py-3 border border-[#E8E3D6] rounded-[2px] focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:border-transparent font-body'
                   disabled={isSubmitting}
                 />
               </div>
@@ -155,7 +155,7 @@ export function EmailForm({ selectedValues, onSuccess, onCancel }: EmailFormProp
               <button
                 type='submit'
                 disabled={isSubmitting}
-                className='w-full bg-accent-500 text-white py-3 px-6 rounded-lg font-semibold hover:bg-accent-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer font-display text-base focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2'
+                className='w-full bg-[#0D0D0E] text-[#F5D67A] py-3 px-6 rounded-[2px] font-semibold hover:bg-[#1D1B17] transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer font-body text-base focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2'
               >
                 {isSubmitting ? 'Sending...' : 'Send Guide'}
               </button>
