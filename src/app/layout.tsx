@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, Playfair_Display, DM_Sans, JetBrains_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
@@ -7,29 +7,35 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { organizationGraph } from '@/lib/site';
 
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
+// Fonts are kept in the repo (src/app/fonts) so builds never depend on
+// reaching Google Fonts. Latin subsets, variable weights, SIL Open Font Licence.
+const cormorant = localFont({
+  src: [
+    { path: './fonts/cormorant-garamond-latin.woff2', weight: '500 600', style: 'normal' },
+    { path: './fonts/cormorant-garamond-italic-latin.woff2', weight: '500 600', style: 'italic' },
+  ],
   variable: '--font-cormorant',
-  weight: ['500', '600'],
-  style: ['normal', 'italic'],
+  display: 'swap',
+  adjustFontFallback: 'Times New Roman',
 });
 
-const playfairDisplay = Playfair_Display({
-  subsets: ['latin'],
+const playfairDisplay = localFont({
+  src: [{ path: './fonts/playfair-display-latin.woff2', weight: '400 700', style: 'normal' }],
   variable: '--font-playfair',
-  weight: ['400', '600', '700'],
+  display: 'swap',
+  adjustFontFallback: 'Times New Roman',
 });
 
-const dmSans = DM_Sans({
-  subsets: ['latin'],
+const dmSans = localFont({
+  src: [{ path: './fonts/dm-sans-latin.woff2', weight: '400 700', style: 'normal' }],
   variable: '--font-dm-sans',
-  weight: ['400', '500', '600', '700'],
+  display: 'swap',
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
+const jetbrainsMono = localFont({
+  src: [{ path: './fonts/jetbrains-mono-latin.woff2', weight: '400 500', style: 'normal' }],
   variable: '--font-jetbrains',
-  weight: ['400', '500'],
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
