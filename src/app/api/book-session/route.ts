@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
             To: [ { Email: 'bookings@btreasury.com.au', Name: 'BTS Bookings' } ],
             Subject: subject,
             HTMLPart: html,
-            TextPart: `New Session Booking Request\n\nName: ${name}\nEmail: ${email}\n${phone ? `Phone: ${phone}\n` : ''}${company ? `Company: ${company}\n` : ''}${role ? `Role: ${role}\n` : ''}Session Type: ${sessionType}\n${preferredDate ? `Preferred Date: ${preferredDate}\n` : ''}${attendees ? `Estimated Attendees: ${attendees}\n` : ''}${notes ? `\nNotes:\n${notes}` : ''}`
+            TextPart: `New Session Booking Request\n\nName: ${name}\nEmail: ${email}\n${phone ? `Phone: ${phone}\n` : ''}${company ? `Company: ${company}\n` : ''}${role ? `Role: ${role}\n` : ''}Session Type: ${sessionType}\n${preferredDate ? `Preferred Date: ${preferredDate}\n` : ''}${attendees ? `Estimated Attendees: ${attendees}\n` : ''}${notes ? `\nNotes:\n${notes}` : ''}`,
             InlinedAttachments: emailInlinedAttachments,
           }
         ]
