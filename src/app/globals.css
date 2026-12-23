@@ -22,8 +22,21 @@ html {
   --color-warning: #B8860B;
   --color-destructive: #B04040;
 
+  /* Private office palette (Dec 2026 rebuild) */
+  --color-charcoal: #0D0D0E;
+  --color-charcoal-lift: #1D1B17;
+  --color-charcoal-line: #2C2A25;
+  --color-parchment: #F4F1E8;
+  --color-gold-ink: #7A5F20;
+  --color-on-dark: #F4F0E6;
+  --color-on-dark-body: #BDB7AA;
+  --color-on-dark-muted: #A9A396;
+  --gradient-gold: linear-gradient(100deg, #B8892A, #F5D67A);
+  --gradient-gold-text: linear-gradient(100deg, #B8892A, #F5D67A 55%, #E8C155);
+
   /* Typography */
-  --font-display: var(--font-playfair), 'Playfair Display', Georgia, serif;
+  --font-display: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+  --font-label: var(--font-playfair), 'Playfair Display', Georgia, serif;
   --font-body: var(--font-dm-sans), 'DM Sans', system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), 'JetBrains Mono', monospace;
 
@@ -87,6 +100,16 @@ html {
   --color-surface: #FFFFFF;
   --color-surface-subtle: #F4F4F1;
 
+  /* Private office */
+  --color-charcoal: #0D0D0E;
+  --color-charcoal-lift: #1D1B17;
+  --color-charcoal-line: #2C2A25;
+  --color-parchment: #F4F1E8;
+  --color-gold-ink: #7A5F20;
+  --color-on-dark: #F4F0E6;
+  --color-on-dark-body: #BDB7AA;
+  --color-on-dark-muted: #A9A396;
+
   /* Status */
   --color-success: #3D7A5E;
   --color-warning: #B8860B;
@@ -97,6 +120,7 @@ html {
   --font-display: var(--font-display);
   --font-body: var(--font-body);
   --font-serif: var(--font-display);
+  --font-label: var(--font-label);
 
   /* Radius */
   --radius-sm: 4px;
@@ -218,6 +242,86 @@ html {
 
 .animate-scroll-bounce {
   animation: scroll-bounce 2s ease-in-out infinite;
+}
+
+/* Private office helpers */
+.bg-charcoal-glow {
+  background: radial-gradient(ellipse at 50% 30%, var(--color-charcoal-lift) 0%, var(--color-charcoal) 65%);
+}
+.bg-gold-gradient {
+  background: var(--gradient-gold);
+}
+.text-gold-gradient {
+  background: var(--gradient-gold-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 28px;
+  border-radius: 2px;
+  background: var(--gradient-gold);
+  color: var(--color-charcoal);
+  font-weight: 600;
+  font-size: 15px;
+  transition: filter 150ms ease;
+}
+.btn-gold:hover {
+  color: var(--color-charcoal);
+  filter: brightness(1.06);
+}
+.btn-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 28px;
+  border-radius: 2px;
+  border: 1px solid #4A463D;
+  color: var(--color-on-dark);
+  font-weight: 500;
+  font-size: 15px;
+  transition: border-color 150ms ease;
+}
+.btn-outline-dark:hover {
+  color: var(--color-on-dark);
+  border-color: var(--color-gold);
+}
+.btn-ink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 28px;
+  border-radius: 2px;
+  background: var(--color-charcoal);
+  color: #F5D67A;
+  font-weight: 500;
+  font-size: 15px;
+}
+.btn-ink:hover {
+  color: #F5D67A;
+  background: var(--color-charcoal-lift);
+}
+.link-underline-gold {
+  color: var(--color-text-primary);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold);
+  text-underline-offset: 5px;
+}
+.link-underline-gold:hover {
+  color: var(--color-gold-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll-bounce {
+    animation: none;
+  }
 }
 
 /* Hover utilities using CSS vars — safe for Server Components */

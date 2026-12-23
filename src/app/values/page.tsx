@@ -2,12 +2,12 @@
 
 import { useState, useMemo } from 'react';
 import { Container } from '@/components/Container';
+import { Masthead } from '@/components/po/Masthead';
 import { values, type Value } from '@/lib/values-data';
 import { ValueCard } from '@/components/values/ValueCard';
 import { SelectedValuesSummary } from '@/components/values/SelectedValuesSummary';
 import { GuideDisplay } from '@/components/values/GuideDisplay';
 import { EmailForm } from '@/components/values/EmailForm';
-import { Heart } from 'lucide-react';
 import { generateBreadcrumbSchema } from '@/lib/structured-data';
 
 export default function ValuesPage() {
@@ -82,27 +82,11 @@ export default function ValuesPage() {
           __html: JSON.stringify(breadcrumbSchema),
         }}
       />
-      {/* Hero Section */}
-      <section className='py-16 lg:py-24 bg-primary-50'>
-        <Container>
-          <div className='text-center max-w-3xl mx-auto'>
-            <div className='flex justify-center mb-6'>
-              <div className='w-16 h-16 rounded-full bg-accent-100 flex items-center justify-center'>
-                <Heart className='w-8 h-8 text-accent-600' />
-              </div>
-            </div>
-            <h1 className='text-4xl sm:text-5xl lg:text-6xl font-bold text-primary-900 font-display mb-6'>
-              Bitcoin Through Values
-            </h1>
-            <p className='text-xl text-primary-700 font-body leading-relaxed mb-4'>
-              Create a personalised Bitcoin guide based on what matters most to your colleague, board member, friend or loved one.
-            </p>
-            <p className='text-lg text-primary-600 font-body leading-relaxed'>
-              Select the values that resonate with them, and we&apos;ll generate a customised explanation of Bitcoin tailored to their perspective.
-            </p>
-          </div>
-        </Container>
-      </section>
+      <Masthead
+        eyebrow='A guide'
+        title='Bitcoin through values.'
+        intro='Choose what matters most to your board or a colleague, and we will build a short explanation of Bitcoin framed around those values.'
+      />
 
       {/* Value Selection Section */}
       <section className='py-16 lg:py-24 bg-white'>

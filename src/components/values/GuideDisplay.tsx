@@ -45,7 +45,7 @@ export function GuideDisplay({ selectedValues, onEmailClick }: GuideDisplayProps
           Your Personalised Bitcoin Guide
         </h2>
         <p className='text-primary-700 font-body'>
-          This guide has been customised based on the values you selected. Share it with your friend or loved one to help them understand Bitcoin from their perspective.
+          This guide has been customised based on the values you selected. Share it with your board or colleague to help them understand Bitcoin from their perspective.
         </p>
       </div>
 

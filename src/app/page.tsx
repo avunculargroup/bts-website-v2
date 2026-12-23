@@ -1,199 +1,190 @@
-'use client';
-
-import { useState } from 'react';
-import { NewsletterModal } from '@/components/NewsletterModal';
-import { Calculator, ChevronDown } from 'lucide-react';
-import { Services } from '@/components/Services';
-import { Resources } from '@/components/Resources';
-import { HeroVideoOverlay } from '@/components/HeroVideoOverlay';
-import { VideoModal } from '@/components/VideoModal';
-import { HeroCTA } from '@/components/HeroCTA';
-import { AboutUs } from '@/components/AboutUs';
+import Link from 'next/link';
+import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
+import { Container } from '@/components/Container';
+import { DiamondRule } from '@/components/po/DiamondRule';
+import { Eyebrow } from '@/components/po/Eyebrow';
+import { Quote } from '@/components/po/Quote';
+import { NoteAndMinute } from '@/components/po/NoteAndMinute';
 import { HomePageStructuredData } from '@/components/HomePageStructuredData';
 
-export default function Home() {
-  const [isNewsletterModalOpen, setIsNewsletterModalOpen] = useState(false);
-  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
+const principles = [
+  { title: 'In person', body: 'At your offices in Melbourne, or interstate on request.' },
+  { title: 'Tailored', body: 'Built around your treasury, your team and your questions.' },
+  { title: 'Independent', body: 'We teach. We sell no product and give no financial advice.' },
+];
 
+const audiences = [
+  {
+    numeral: 'I',
+    title: 'Companies and SMEs',
+    body: 'You know your business, your treasury and your criteria. We bring the Bitcoin side.',
+    topics: ['Treasury role', 'Governance policy', 'Purchase, storage and succession'],
+    cta: 'Training for your finance team',
+    href: '/training',
+  },
+  {
+    numeral: 'II',
+    title: 'Accounting firms',
+    body: 'Your clients are already asking. We help your staff answer with confidence.',
+    topics: ['What it is and isn’t', 'Sourced answers', 'Risks in context'],
+    cta: 'Training for your firm',
+    href: '/accountants',
+  },
+];
+
+const offerings = [
+  {
+    title: 'In-house training',
+    body: 'From fundamentals to self-custody, for finance teams and boards.',
+    href: '/training',
+  },
+  {
+    title: 'Executive coaching',
+    body: 'One-on-one and small-team sessions as your plans develop.',
+    href: '/coaching',
+  },
+  {
+    title: 'Policy facilitation',
+    body: 'We run the session where your treasury policy is drafted.',
+    href: '/training#policy',
+  },
+];
+
+export default function Home() {
   return (
-    <div className='w-full'>
+    <>
       <HomePageStructuredData />
 
-      {/* Hero Section */}
-      <div
-        className='h-[calc(100dvh-3.5rem)] max-h-[calc(100dvh-3.5rem)] lg:h-[calc(100vh-3.5rem)] lg:max-h-[calc(100vh-3.5rem)] flex flex-col lg:flex-row items-center justify-center relative overflow-hidden'
-        style={{ backgroundColor: 'var(--color-bg)' }}
-      >
-        {/* Subtle warm background texture */}
-        <div
-          className='absolute inset-0 pointer-events-none'
-          style={{
-            backgroundImage: 'radial-gradient(ellipse at 60% 50%, rgba(201,168,76,0.06) 0%, transparent 70%)',
-          }}
-        />
-
-        {/* Hero Content */}
-        <div className='relative z-10 w-full flex flex-col lg:flex-row items-center justify-center gap-0 py-4 lg:py-0'>
-          {/* Hero Video */}
-          <div className='w-full lg:w-1/2 flex justify-center sm:px-20 lg:px-12 lg:pr-8 mb-4 sm:mb-6 lg:mb-0 lg:items-center shrink-0'>
-            <HeroVideoOverlay onPlayClick={() => setIsVideoModalOpen(true)} />
+      {/* Hero */}
+      <section className='bg-charcoal-glow text-[#F4F0E6]'>
+        <Container maxWidth='5xl' className='pt-24 pb-20 sm:pt-32 sm:pb-28 text-center'>
+          <DiamondRule className='justify-center mb-8' />
+          <Eyebrow tone='dark'>Corporate training and executive coaching</Eyebrow>
+          <h1 className='font-display font-medium text-[46px] leading-[1.04] sm:text-[72px] text-[#F4F0E6] mb-7'>
+            Bitcoin, <em className='text-gold-gradient font-medium'>explained</em>
+            <br className='hidden sm:block' /> in your boardroom.
+          </h1>
+          <p className='text-[17px] sm:text-lg leading-relaxed text-[#BDB7AA] max-w-2xl mx-auto mb-10'>
+            In-house training and coaching for Australian companies and accounting firms. Small groups, plain language,
+            and nothing to sell.
+          </p>
+          <div className='flex flex-col gap-3 sm:flex-row sm:justify-center'>
+            <Link href='/contact' className='btn-gold'>
+              Book a call
+            </Link>
+            <Link href='/training' className='btn-outline-dark'>
+              See how training works
+            </Link>
           </div>
+        </Container>
+      </section>
 
-          {/* Headline */}
-          <div className='w-full lg:w-1/2 flex items-center justify-center sm:px-20 px-8 lg:px-12 lg:pl-8 shrink-0'>
-            <div className='text-center lg:text-right max-w-xl'>
-              <h1
-                className='text-4xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl font-bold leading-tight'
-                style={{ fontFamily: 'var(--font-display)', color: 'var(--color-text-primary)' }}
-              >
-                Structured Bitcoin Learning
-              </h1>
-              <p
-                className='text-xl sm:text-2xl md:text-3xl lg:text-2xl font-medium mt-2 mb-8 leading-snug'
-                style={{ fontFamily: 'var(--font-display)', color: 'var(--color-text-secondary)' }}
-              >
-                for Australia&apos;s Professionals.
-              </p>
-              <div className='flex flex-col sm:flex-row gap-3 justify-center lg:justify-end'>
-                <button
-                  onClick={() => {
-                    const element = document.getElementById('hero-cta');
-                    if (element) element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                  }}
-                  className='inline-flex items-center justify-center px-6 py-3 text-sm font-medium rounded-lg transition-colors duration-100 active:scale-[0.98]'
-                  style={{
-                    fontFamily: 'var(--font-body)',
-                    backgroundColor: 'var(--color-gold)',
-                    color: 'var(--color-text-primary)',
-                    borderRadius: 'var(--radius-lg)',
-                  }}
-                  onMouseOver={(e) => { e.currentTarget.style.backgroundColor = 'var(--color-gold-dark)'; }}
-                  onMouseOut={(e) => { e.currentTarget.style.backgroundColor = 'var(--color-gold)'; }}
-                >
-                  Learn more
-                </button>
-                <button
-                  onClick={() => setIsNewsletterModalOpen(true)}
-                  className='inline-flex items-center justify-center px-6 py-3 text-sm font-medium rounded-lg transition-colors duration-100 active:scale-[0.98]'
-                  style={{
-                    fontFamily: 'var(--font-body)',
-                    backgroundColor: 'var(--color-surface)',
-                    color: 'var(--color-text-primary)',
-                    border: '1px solid var(--color-border)',
-                    borderRadius: 'var(--radius-lg)',
-                  }}
-                  onMouseOver={(e) => { e.currentTarget.style.backgroundColor = 'var(--color-surface-subtle)'; }}
-                  onMouseOut={(e) => { e.currentTarget.style.backgroundColor = 'var(--color-surface)'; }}
-                >
-                  Subscribe
-                </button>
-              </div>
+      {/* Principles strip */}
+      <section className='bg-[#FAFAF8] border-b border-[#E8E3D6]'>
+        <Container maxWidth='6xl' className='grid gap-8 py-12 sm:grid-cols-3 sm:gap-0'>
+          {principles.map((p, i) => (
+            <div key={p.title} className={i > 0 ? 'sm:border-l sm:border-[#E8E3D6] sm:pl-10' : 'sm:pr-10'}>
+              <h2 className='font-label text-[11px] uppercase tracking-[0.24em] text-[#7A5F20] mb-2'>{p.title}</h2>
+              <p className='text-[15px] text-[#4A4740] mb-0'>{p.body}</p>
             </div>
-          </div>
-        </div>
+          ))}
+        </Container>
+      </section>
 
-        {/* Scroll Indicator */}
-        <button
-          onClick={() => {
-            const element = document.getElementById('hero-cta');
-            if (element) element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }}
-          className='absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center transition-opacity duration-300 opacity-50 hover:opacity-100 cursor-pointer'
-          style={{ color: 'var(--color-text-secondary)' }}
-          aria-label='Scroll to next section'
-        >
-          <ChevronDown className='w-8 h-8 animate-scroll-bounce' strokeWidth={1.5} />
-        </button>
-      </div>
-
-      {/* Hero CTA Section */}
-      <HeroCTA />
-
-      {/* Resources Section */}
-      <Resources />
-
-      {/* Calculator CTA Section */}
-      <div className='py-16 lg:py-24' style={{ backgroundColor: 'var(--color-surface-subtle)' }}>
-        <div className='max-w-5xl mx-auto px-6 lg:px-8'>
-          <div className='text-center mb-10'>
-            <div className='flex justify-center mb-4'>
-              <Calculator className='w-10 h-10' strokeWidth={1.5} style={{ color: 'var(--color-gold)' }} />
-            </div>
-            <h2
-              className='text-3xl sm:text-4xl font-bold mb-4'
-              style={{ fontFamily: 'var(--font-display)', color: 'var(--color-text-primary)' }}
-            >
-              Bitcoin CAGR Calculator
+      {/* Audiences */}
+      <section className='bg-[#FAFAF8]'>
+        <Container maxWidth='6xl' className='py-20 sm:py-28'>
+          <div className='text-center mb-14'>
+            <Eyebrow>Who we work with</Eyebrow>
+            <h2 className='font-display font-medium text-[34px] sm:text-[44px] leading-tight text-[#1A1915] mb-0'>
+              For the people who answer for the decision
             </h2>
-            <p
-              className='text-base leading-relaxed max-w-2xl mx-auto'
-              style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text-secondary)' }}
-            >
-              Calculate historic performance and project future value with our comprehensive Bitcoin CAGR calculator.
-              Includes Australian tax scenarios and asset comparisons.
-            </p>
           </div>
-
-          <div
-            className='max-w-xl mx-auto p-8 text-center rounded-xl'
-            style={{
-              backgroundColor: 'var(--color-surface)',
-              border: '1px solid var(--color-border)',
-              boxShadow: 'var(--shadow-sm)',
-            }}
-          >
-            <h3
-              className='text-xl font-semibold mb-3'
-              style={{ fontFamily: 'var(--font-display)', color: 'var(--color-text-primary)' }}
-            >
-              Try Our Calculator
-            </h3>
-            <p
-              className='text-sm leading-relaxed mb-6'
-              style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text-secondary)' }}
-            >
-              Analyse Bitcoin&apos;s historic CAGR, project future values, and understand tax implications
-              for Australian investors and corporate treasuries.
-            </p>
-            <a
-              href='/calculator'
-              className='inline-flex items-center px-6 py-3 text-sm font-medium rounded-lg transition-colors duration-100 active:scale-[0.98]'
-              style={{
-                fontFamily: 'var(--font-body)',
-                backgroundColor: 'var(--color-gold)',
-                color: 'var(--color-text-primary)',
-                borderRadius: 'var(--radius-lg)',
-              }}
-              onMouseOver={(e) => { e.currentTarget.style.backgroundColor = 'var(--color-gold-dark)'; }}
-              onMouseOut={(e) => { e.currentTarget.style.backgroundColor = 'var(--color-gold)'; }}
-            >
-              Open Calculator
-              <svg className='ml-2 w-4 h-4' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-                <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={1.5} d='M9 5l7 7-7 7' />
-              </svg>
-            </a>
+          <div className='grid gap-6 md:grid-cols-2'>
+            {audiences.map((a) => (
+              <article key={a.title} className='bg-white border border-[#E8E3D6] rounded-[2px] p-8 sm:p-10 flex flex-col'>
+                <p className='font-display italic text-[28px] text-[#7A5F20] mb-4' aria-hidden='true'>
+                  {a.numeral}
+                </p>
+                <h3 className='font-display font-medium text-[30px] text-[#1A1915] mb-3'>{a.title}</h3>
+                <p className='text-[#4A4740] mb-6'>{a.body}</p>
+                <p className='text-[13px] text-[#6B6860] tracking-wide mb-8'>{a.topics.join(' · ')}</p>
+                <Link href={a.href} className='link-underline-gold mt-auto self-start'>
+                  {a.cta}
+                </Link>
+              </article>
+            ))}
           </div>
-        </div>
-      </div>
+        </Container>
+      </section>
 
-      {/* Services Section */}
-      <Services />
-
-      {/* About Us Section */}
-      <AboutUs />
-
-      {/* Newsletter Modal */}
-      <NewsletterModal
-        isOpen={isNewsletterModalOpen}
-        onClose={() => setIsNewsletterModalOpen(false)}
+      <Quote
+        quote='A lot of our clients have asked us about Bitcoin, what our opinion is, what we know about it. It came at a really good time, meeting the Bitcoin Treasury Solutions team.'
+        name='Sevan Tuna'
+        role='Managing Director, Alexander Spencer'
       />
 
-      {/* Video Modal */}
-      <VideoModal
-        isOpen={isVideoModalOpen}
-        onClose={() => setIsVideoModalOpen(false)}
-        videoId='KLC-0dgBjEA'
-      />
-    </div>
+      {/* How we work */}
+      <section className='bg-[#FAFAF8]'>
+        <Container maxWidth='6xl' className='py-20 sm:py-28 grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:items-center'>
+          <div className='grid grid-cols-2 gap-4'>
+            <figure className='m-0'>
+              <Image
+                src='/images/carri_teaches.png'
+                alt='Carri Crawford running a training session'
+                width={600}
+                height={600}
+                className='w-full aspect-[4/5] object-cover rounded-[2px]'
+              />
+              <figcaption className='font-label text-[10.5px] uppercase tracking-[0.22em] text-[#6B6860] mt-3'>
+                Carri Crawford
+              </figcaption>
+            </figure>
+            <figure className='m-0 mt-10'>
+              <Image
+                src='/images/chris_teaches.png'
+                alt='Chris Pollard presenting to a group'
+                width={600}
+                height={400}
+                className='w-full aspect-[4/5] object-cover rounded-[2px]'
+              />
+              <figcaption className='font-label text-[10.5px] uppercase tracking-[0.22em] text-[#6B6860] mt-3'>
+                Chris Pollard
+              </figcaption>
+            </figure>
+          </div>
+          <div>
+            <Eyebrow>How we work</Eyebrow>
+            <h2 className='font-display font-medium text-[34px] sm:text-[44px] leading-tight text-[#1A1915] mb-5'>
+              Training, coaching and facilitation
+            </h2>
+            <p className='text-[#4A4740] mb-10'>
+              Taught by Carri Crawford, with 20 years coaching executives, and Chris Pollard, a technologist and Bitcoin
+              specialist.
+            </p>
+            <ul className='list-none p-0 m-0 border-t border-[#E8E3D6]'>
+              {offerings.map((o) => (
+                <li key={o.title} className='m-0 border-b border-[#E8E3D6]'>
+                  <Link href={o.href} className='group flex items-start justify-between gap-6 py-6 text-[#1A1915] hover:text-[#1A1915]'>
+                    <span>
+                      <span className='block font-display font-medium text-[24px] mb-1'>{o.title}</span>
+                      <span className='block text-[15px] text-[#4A4740]'>{o.body}</span>
+                    </span>
+                    <ArrowRight
+                      className='mt-2 h-5 w-5 shrink-0 text-[#7A5F20] transition-transform group-hover:translate-x-1'
+                      strokeWidth={1.5}
+                      aria-hidden='true'
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </section>
+
+      <NoteAndMinute />
+    </>
   );
 }

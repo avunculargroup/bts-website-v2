@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { escapeHtml } from '@/lib/escape-html';
 
 export async function POST(request: NextRequest) {
   try {
@@ -20,18 +21,18 @@ export async function POST(request: NextRequest) {
 
     const credentials = Buffer.from(`${MAILJET_API_KEY}:${MAILJET_SECRET_KEY}`).toString('base64');
 
-    const subject = `New ${sessionType} booking request`;
+    const subject = `New website enquiry: ${String(sessionType).slice(0, 60)}`;
     const html = `
       <h2>New Session Booking Request</h2>
-      <p><strong>Name:</strong> ${name}</p>
-      <p><strong>Email:</strong> ${email}</p>
-      ${phone ? `<p><strong>Phone:</strong> ${phone}</p>` : ''}
-      ${company ? `<p><strong>Company:</strong> ${company}</p>` : ''}
-      ${role ? `<p><strong>Role:</strong> ${role}</p>` : ''}
-      <p><strong>Session Type:</strong> ${sessionType}</p>
-      ${preferredDate ? `<p><strong>Preferred Date:</strong> ${preferredDate}</p>` : ''}
-      ${attendees ? `<p><strong>Estimated Attendees:</strong> ${attendees}</p>` : ''}
-      ${notes ? `<p><strong>Notes:</strong><br/> ${String(notes).replace(/\n/g, '<br>')}</p>` : ''}
+      <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+      <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+      ${phone ? `<p><strong>Phone:</strong> ${escapeHtml(phone)}</p>` : ''}
+      ${company ? `<p><strong>Company:</strong> ${escapeHtml(company)}</p>` : ''}
+      ${role ? `<p><strong>Role:</strong> ${escapeHtml(role)}</p>` : ''}
+      <p><strong>Session Type:</strong> ${escapeHtml(sessionType)}</p>
+      ${preferredDate ? `<p><strong>Preferred Date:</strong> ${escapeHtml(preferredDate)}</p>` : ''}
+      ${attendees ? `<p><strong>Estimated Attendees:</strong> ${escapeHtml(attendees)}</p>` : ''}
+      ${notes ? `<p><strong>Notes:</strong><br/> ${escapeHtml(notes).replace(/\n/g, '<br>')}</p>` : ''}
     `;
 
     const mj = await fetch('https://api.mailjet.com/v3.1/send', {

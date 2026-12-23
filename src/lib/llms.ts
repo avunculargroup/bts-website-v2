@@ -11,10 +11,10 @@ function header() {
 
 > ${site.summary}
 
-- Location: ${site.address.streetAddress}, ${site.address.addressLocality} ${site.address.addressRegion} ${site.address.postalCode}, Australia. Workshops are run in Melbourne; interstate on request.
-- Audience: Australian professionals, SMEs, public companies, accountants, treasury teams, and curious investors aged 35+.
+- Location: ${site.address.streetAddress}, ${site.address.addressLocality} ${site.address.addressRegion} ${site.address.postalCode}, Australia. Sessions are run in person at client offices in Melbourne; interstate on request.
+- Audience: Australian companies and SMEs (finance teams, boards, directors) and accounting firms. BTS does not work with individual investors.
 - Contact: ${site.email} · Book a call: ${site.bookingUrl}
-- Operated by ${site.parentOrganization.name} (ABN ${site.parentOrganization.abn}).
+- ${site.name} is a business name of ${site.parentOrganization.name} (ABN ${site.parentOrganization.abn}).
 - Material on this site is general information only, not personal financial advice.
 `;
 }
@@ -67,12 +67,12 @@ ${servicesSection()}
 ${foundersSection()}
 ## Mission
 
-Make Bitcoin education accessible, practical and grounded in reality. BTS believes knowledge builds trust, risk must be understood, empowerment beats hype (no fast fortunes, no product pushing), Bitcoin sits alongside traditional assets in a diversified strategy, and trust is earned locally and in person.
+Help finance leaders understand Bitcoin well enough to make their own decisions. BTS believes knowledge builds trust, risks must be understood as plainly as uses, teaching beats selling (no product pushing, no financial advice), and trust is earned locally and in person.
 
 ${pagesSection()}
 ## Bitcoin FAQ
 
-Source: ${SITE_URL}/resources#faqs
+Source: ${SITE_URL}/research#faqs
 
 ${faqData.map(f => `### ${f.question}\n\n${f.answer}`).join('\n\n')}
 `;
