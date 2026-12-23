@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { Container } from '@/components/Container';
 import { Masthead } from '@/components/po/Masthead';
 import { Eyebrow } from '@/components/po/Eyebrow';
@@ -8,12 +9,14 @@ import { VideoEmbed } from '@/components/po/VideoEmbed';
 import { generateBreadcrumbSchema, generateVideoSchema } from '@/lib/structured-data';
 import { site } from '@/lib/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: '/accountants',
   title: 'Bitcoin training for accounting firms',
   description:
-    'In-house Bitcoin training for accounting firms whose clients are asking about it. What Bitcoin is and is not, sourced answers, and the risks in context.',
-  alternates: { canonical: '/accountants' },
-};
+    "In-house Bitcoin training for accounting firms whose clients are asking about it: what Bitcoin is and isn't, sourced answers, and the risks in context.",
+  image: 'accountants',
+  imageAlt: 'Your clients are already asking about Bitcoin.',
+});
 
 const areas = [
   {

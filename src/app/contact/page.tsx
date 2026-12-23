@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { Container } from '@/components/Container';
 import { Masthead } from '@/components/po/Masthead';
 import { Eyebrow } from '@/components/po/Eyebrow';
@@ -6,12 +7,14 @@ import { EnquiryForm } from '@/components/po/EnquiryForm';
 import { generateBreadcrumbSchema } from '@/lib/structured-data';
 import { site } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Contact',
+export const metadata: Metadata = pageMetadata({
+  path: '/contact',
+  title: 'Contact and enquiries',
   description:
-    'Enquire about in-house Bitcoin training, executive coaching or policy facilitation with Bitcoin Treasury Solutions in Melbourne, or book a 30-minute call.',
-  alternates: { canonical: '/contact' },
-};
+    "Enquire about in-house Bitcoin training, executive coaching or policy facilitation with Bitcoin Treasury Solutions in Melbourne, or book a 30-minute call.",
+  image: 'contact',
+  imageAlt: 'Start with a conversation.',
+});
 
 export default function ContactPage() {
   const breadcrumb = generateBreadcrumbSchema([
