@@ -52,7 +52,7 @@ We share personal information only with the providers that run the website and o
 
 - **Vercel** hosts this website and runs its forms. Form submissions are processed in the United States.
 - **Mailjet** sends our emails and holds The Treasury Note and Minute waitlist lists. It stores this information in the European Union.
-- **Our email provider** holds the enquiry emails the website sends to our team, and our correspondence with you.
+- **Fastmail** hosts our email inboxes, which hold the enquiries the website sends to our team and our correspondence with you. It stores email in the United States.
 
 This means we disclose personal information overseas, mainly to the United States and the European Union. Before we do, we take reasonable steps to make sure each provider handles it in line with the Australian Privacy Principles.
 
