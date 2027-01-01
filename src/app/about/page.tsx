@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Container } from '@/components/Container';
 import { Masthead } from '@/components/po/Masthead';
 import { Eyebrow } from '@/components/po/Eyebrow';
-import { DiamondRule } from '@/components/po/DiamondRule';
+import { GoldRule } from '@/components/po/GoldRule';
 import { generateBreadcrumbSchema } from '@/lib/structured-data';
 
 export const metadata: Metadata = pageMetadata({
@@ -104,7 +104,7 @@ export default function AboutPage() {
       <section className='bg-charcoal-glow'>
         <Container maxWidth='6xl' className='py-20 sm:py-28'>
           <div className='text-center mb-14'>
-            <DiamondRule className='justify-center mb-8' />
+            <GoldRule className='justify-center mb-8' />
             <Eyebrow tone='dark'>How we work</Eyebrow>
             <h2 className='font-display font-medium text-[34px] sm:text-[42px] leading-tight text-[#F4F0E6] mb-0'>
               What you can expect from us

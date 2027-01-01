@@ -40,7 +40,7 @@ Dark sections are part of the identity. Charcoal is used for the hero, page mast
 | Border | `#E8E3D6` | Card and divider lines on light |
 | Ink | `#1A1915` | Headings and body on light |
 | Ink secondary | `#4A4740` | Supporting text on light |
-| Gold | `#C9A84C` | Rules, diamonds, focus rings, underlines |
+| Gold | `#C9A84C` | Rules, the gold block, focus rings, underlines |
 | Gold gradient | `#B8892A` to `#F5D67A` | Primary buttons, the italic emphasis in the hero |
 | Gold ink | `#7A5F20` | Small gold text on light backgrounds (eyebrows, numerals) |
 | On dark, heading | `#F4F0E6` | Headings on charcoal |
@@ -67,7 +67,8 @@ Headings are sentence case. Eyebrows are uppercase by style, written in sentence
 ## Details
 
 - **Corners:** 2px everywhere. No pill buttons, no large radii.
-- **Diamond rule:** a thin gold line fading out each side with a 45° diamond in the middle (`DiamondRule`). Used above headings on dark sections and between a quote and its attribution.
+- **Gold rule:** a thin gold line fading out each side with the solid gold block in the middle (`GoldRule`). Used above headings on dark sections, between a quote and its attribution, and in the footer.
+- **Gold block:** a small solid gold cube, drawn in CSS 3D without perspective (`GoldBlock`), shared with Minute. It turns slowly on its vertical axis and stands still at the isometric angle under Reduce Motion and in print. On the site it appears only in the gold rule. Emails keep the flat diamond, because email clients can't draw it.
 - **Numerals:** Roman, in italic Cormorant and gold ink. Upper case (I, II, III) for audiences and principles, lower case with a full stop (i., ii.) for topics.
 - **Shadows:** none. Separation comes from borders and background changes.
 - **Photography:** real photos of Carri and Chris teaching. Cropped tall (4:5) with a small uppercase caption. No stock photos of coins or charts.
@@ -78,7 +79,8 @@ All shared pieces live in `src/components/po/`.
 
 | Component | Purpose |
 |-----------|---------|
-| `DiamondRule` | The gold rule and diamond |
+| `GoldRule` | The gold rule with the gold block |
+| `GoldBlock` | The solid gold block on its own |
 | `Eyebrow` | Small uppercase label above a heading, light or dark tone |
 | `Masthead` | Dark header for inner pages: rule, eyebrow, title, intro |
 | `Quote` | Large italic client quote with attribution |
@@ -102,7 +104,7 @@ Hover states use CSS only. Do not set colours with inline `style` or change them
 
 ## Motion
 
-Minimal. Colour transitions of 150ms on links and buttons, a small arrow nudge on list links. Nothing animates on scroll. Respect `prefers-reduced-motion`.
+Minimal. Colour transitions of 150ms on links and buttons, a small arrow nudge on list links, and the gold block's slow turn (16 seconds a turn). Nothing animates on scroll. Respect `prefers-reduced-motion`: the block stands still.
 
 ## Accessibility
 

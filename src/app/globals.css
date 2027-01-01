@@ -318,8 +318,51 @@ html {
   color: var(--color-gold-ink);
 }
 
+/* The solid gold block (GoldBlock), shared with Minute. Light on top, the base
+   gold and its darker mixes round the sides, so the faces read as lit from above
+   as the block turns. Still under Reduce Motion and in print. */
+.gold-block {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.gold-block-cube {
+  position: relative;
+  width: var(--edge);
+  height: var(--edge);
+  transform-style: preserve-3d;
+  transform: rotateX(-35.26deg) rotateY(45deg);
+  animation: gold-block-turn 16s linear infinite;
+}
+.gold-block-face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--color-gold-dark) 50%, transparent);
+}
+.gold-block-front { background: var(--color-gold); transform: translateZ(calc(var(--edge) / 2)); }
+.gold-block-right { background: var(--color-gold-dark); transform: rotateY(90deg) translateZ(calc(var(--edge) / 2)); }
+.gold-block-back {
+  background: color-mix(in srgb, var(--color-gold) 60%, var(--color-gold-dark));
+  transform: rotateY(180deg) translateZ(calc(var(--edge) / 2));
+}
+.gold-block-left {
+  background: color-mix(in srgb, var(--color-gold) 70%, var(--color-gold-light));
+  transform: rotateY(-90deg) translateZ(calc(var(--edge) / 2));
+}
+.gold-block-top { background: var(--color-gold-light); transform: rotateX(90deg) translateZ(calc(var(--edge) / 2)); }
+.gold-block-bottom { background: var(--color-gold-dark); transform: rotateX(-90deg) translateZ(calc(var(--edge) / 2)); }
+@keyframes gold-block-turn {
+  from { transform: rotateX(-35.26deg) rotateY(45deg); }
+  to { transform: rotateX(-35.26deg) rotateY(405deg); }
+}
+@media print {
+  .gold-block-cube { animation: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-scroll-bounce {
+  .animate-scroll-bounce,
+  .gold-block-cube {
     animation: none;
   }
 }
