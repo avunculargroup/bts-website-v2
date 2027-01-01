@@ -12,7 +12,7 @@ const components = {
   h1: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h1
       className={cn(
-        'mt-8 mb-4 text-3xl font-bold tracking-tight text-foreground',
+        'mt-10 mb-4 font-display font-medium text-[34px] leading-tight text-[#1A1915]',
         className
       )}
       {...props}
@@ -21,7 +21,7 @@ const components = {
   h2: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h2
       className={cn(
-        'mt-6 mb-3 text-2xl font-semibold tracking-tight text-foreground',
+        'mt-10 mb-3 font-display font-medium text-[28px] leading-tight text-[#1A1915]',
         className
       )}
       {...props}
@@ -30,7 +30,7 @@ const components = {
   h3: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h3
       className={cn(
-        'mt-4 mb-2 text-xl font-semibold tracking-tight text-foreground',
+        'mt-8 mb-2 font-display font-medium text-[24px] leading-snug text-[#1A1915]',
         className
       )}
       {...props}
@@ -39,7 +39,7 @@ const components = {
   h4: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h4
       className={cn(
-        'mt-4 mb-2  font-semibold tracking-tight text-foreground',
+        'mt-6 mb-2 font-display font-medium text-[20px] leading-snug text-[#1A1915]',
         className
       )}
       {...props}
@@ -79,7 +79,7 @@ const components = {
     const imageSrc = typeof src === 'string' ? src : '';
     const imageWidth = typeof width === 'number' ? width : 800;
     const imageHeight = typeof height === 'number' ? height : 600;
-    return <Image className={cn('rounded-md border', className)} alt={alt || ''} src={imageSrc} width={imageWidth} height={imageHeight} />;
+    return <Image className={cn('rounded-[2px] border', className)} alt={alt || ''} src={imageSrc} width={imageWidth} height={imageHeight} />;
   },
   hr: ({ ...props }) => (
     <hr className="my-8 border-border" {...props} />
@@ -131,7 +131,7 @@ const components = {
   pre: ({ className, ...props }: React.HTMLAttributes<HTMLPreElement>) => (
     <pre
       className={cn(
-        'mb-4 mt-4 overflow-x-auto rounded-lg border bg-black py-4',
+        'mb-4 mt-4 overflow-x-auto rounded-[2px] border bg-black py-4',
         className
       )}
       {...props}

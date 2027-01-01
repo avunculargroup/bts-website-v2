@@ -93,6 +93,7 @@ export default function AboutPage() {
             alt='A meeting around a boardroom table'
             width={900}
             height={600}
+            sizes='(min-width: 1200px) 1104px, 100vw'
             className='w-full aspect-[3/2] object-cover rounded-[2px]'
           />
         </Container>
@@ -132,6 +133,7 @@ export default function AboutPage() {
                   alt={`${d.name}, ${d.title}`}
                   width={700}
                   height={700}
+                  sizes='(min-width: 1200px) 532px, (min-width: 768px) 50vw, 100vw'
                   className={`w-full aspect-[4/3] object-cover rounded-[2px] mb-6 ${d.imageClass}`}
                 />
                 <h3 className='font-display font-medium text-[28px] text-[#1A1915] mb-1'>{d.name}</h3>

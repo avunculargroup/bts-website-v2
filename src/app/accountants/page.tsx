@@ -6,7 +6,7 @@ import { Eyebrow } from '@/components/po/Eyebrow';
 import { GoldBlock } from '@/components/po/GoldBlock';
 import { EnquiryForm } from '@/components/po/EnquiryForm';
 import { VideoEmbed } from '@/components/po/VideoEmbed';
-import { generateBreadcrumbSchema, generateVideoSchema } from '@/lib/structured-data';
+import { generateBreadcrumbSchema } from '@/lib/structured-data';
 import { site } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata({
@@ -38,17 +38,10 @@ export default function AccountantsPage() {
     { name: 'Home', url: '/' },
     { name: 'For accountants', url: '/accountants' },
   ]);
-  const video = generateVideoSchema({
-    name: 'Carri Crawford discusses Bitcoin with Sevan Tuna of Alexander Spencer',
-    description:
-      'Carri Crawford of Bitcoin Treasury Solutions talks with Sevan Tuna, Managing Director of Alexander Spencer, an accounting firm in Camberwell, about Bitcoin and client questions.',
-    videoId: 'Bphcovq_VUk',
-  });
 
   return (
     <>
       <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: JSON.stringify(video) }} />
 
       <Masthead
         eyebrow='For accounting firms'
