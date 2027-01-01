@@ -86,7 +86,7 @@ export default function AccountantsPage() {
             <blockquote className='m-0'>
               <p className='font-display italic font-medium text-[26px] leading-[1.35] text-[#F4F0E6] mb-8'>
                 &ldquo;A lot of our clients have asked us about Bitcoin, what our opinion is, what we know about it. It came
-                at a really good time, meeting the Bitcoin Treasury Solutions team.&rdquo;
+                at a really good time, meeting Carri and the team.&rdquo;
               </p>
             </blockquote>
             <GoldRule className='mb-5' width='sm' />
