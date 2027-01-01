@@ -131,7 +131,7 @@ export default function Home() {
       </section>
 
       <Quote
-        quote='A lot of our clients have asked us about Bitcoin, what our opinion is, what we know about it. It came at a really good time, meeting the Bitcoin Treasury Solutions team.'
+        quote='A lot of our clients have asked us about Bitcoin, what our opinion is, what we know about it. It came at a really good time, meeting Carri and the team.'
         name='Sevan Tuna'
         role='Managing Director, Alexander Spencer'
       />
