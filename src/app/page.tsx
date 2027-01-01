@@ -164,8 +164,8 @@ export default function Home() {
               Training, coaching and facilitation
             </h2>
             <p className='text-[#4A4740] mb-10'>
-              Taught by Carri Crawford, with 20 years coaching executives, and Chris Pollard, a technologist and Bitcoin
-              specialist.
+              Taught by Carri Crawford, a communication coach with more than 30 years&rsquo; experience, and Chris Pollard, a
+              technologist and Bitcoin specialist.
             </p>
             <ul className='list-none p-0 m-0 border-t border-[#E8E3D6]'>
               {offerings.map((o) => (
