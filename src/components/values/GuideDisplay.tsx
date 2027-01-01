@@ -39,10 +39,10 @@ export function GuideDisplay({ selectedValues, onEmailClick }: GuideDisplayProps
   };
 
   return (
-    <div className='bg-white border border-[#E8E3D6] rounded-[2px] shadow-sm p-8 space-y-8'>
+    <div className='bg-white border border-[#E8E3D6] rounded-[2px] p-8 space-y-8'>
       <div className='text-center mb-8'>
-        <h2 className='text-3xl font-bold text-[#1A1915] font-display mb-4'>
-          Your Personalised Bitcoin Guide
+        <h2 className='font-display font-medium text-[34px] leading-tight text-[#1A1915] mb-4'>
+          Your personalised Bitcoin guide
         </h2>
         <p className='text-[#4A4740] font-body'>
           This guide has been customised based on the values you selected. Share it with your board or colleague to help them understand Bitcoin from their perspective.
@@ -58,7 +58,7 @@ export function GuideDisplay({ selectedValues, onEmailClick }: GuideDisplayProps
                 <div className='w-10 h-10 rounded-[2px] bg-[#F4EBD0] flex items-center justify-center'>
                   <Icon className='w-5 h-5 text-[#7A5F20]' />
                 </div>
-                <h3 className='text-2xl font-bold text-[#1A1915] font-display'>
+                <h3 className='font-display font-medium text-[26px] text-[#1A1915]'>
                   {value.title}
                 </h3>
               </div>
@@ -78,26 +78,26 @@ export function GuideDisplay({ selectedValues, onEmailClick }: GuideDisplayProps
       <div className='flex flex-col sm:flex-row gap-4 pt-6 border-t border-[#E8E3D6]'>
         <button
           onClick={handleCopy}
-          className='flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 bg-white border-2 border-[#D9D3C3] text-[#1A1915] font-semibold rounded-[2px] hover:bg-[#FAFAF8] transition-colors duration-300 font-body text-base focus:outline-none focus:ring-2 focus:ring-[#6B6860] focus:ring-offset-2'
+          className='flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 bg-white border border-[#D9D3C3] text-[#1A1915] font-semibold rounded-[2px] hover:bg-[#FAFAF8] transition-colors duration-150 font-body text-base focus:outline-none focus:ring-2 focus:ring-[#6B6860] focus:ring-offset-2'
         >
           {copied ? (
             <>
               <Check className='w-5 h-5' />
-              Copied!
+              Copied
             </>
           ) : (
             <>
               <Copy className='w-5 h-5' />
-              Copy Guide
+              Copy guide
             </>
           )}
         </button>
         <button
           onClick={onEmailClick}
-          className='flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#0D0D0E] text-[#F5D67A] font-semibold rounded-[2px] hover:bg-[#1D1B17] transition-colors duration-300 font-body text-base focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2'
+          className='flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#0D0D0E] text-[#F5D67A] font-semibold rounded-[2px] hover:bg-[#1D1B17] transition-colors duration-150 font-body text-base focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2'
         >
           <Mail className='w-5 h-5' />
-          Email Guide
+          Email guide
         </button>
       </div>
     </div>

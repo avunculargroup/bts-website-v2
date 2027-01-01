@@ -1,9 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
+import * as Dialog from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
 import { type Value } from '@/lib/values-data';
 import { GoldRule } from '@/components/po/GoldRule';
+import { SpamTrap } from '@/components/po/SpamTrap';
+import { fieldClasses } from '@/components/po/fields';
+import { SPAM_TRAP_FIELD, STARTED_AT_FIELD } from '@/lib/enquiry-types';
 
 interface EmailFormProps {
   selectedValues: Value[];
@@ -11,57 +15,51 @@ interface EmailFormProps {
   onCancel: () => void;
 }
 
-export function EmailForm({
-  selectedValues,
-  onSuccess,
-  onCancel,
-}: EmailFormProps) {
+/**
+ * Dialog that emails the visitor their values guide. Built on Radix Dialog, so
+ * it traps focus, closes on Escape and returns focus to the button that opened it.
+ */
+export function EmailForm({ selectedValues, onSuccess, onCancel }: EmailFormProps) {
+  const id = useId();
+  const c = fieldClasses.light;
   const [email, setEmail] = useState('');
   const [firstName, setFirstName] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [message, setMessage] = useState('');
   const [isSuccess, setIsSuccess] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsSubmitting(true);
+    const formData = new FormData(e.currentTarget);
     setMessage('');
 
-    // Validate email
     if (!email || !email.includes('@')) {
       setMessage('Please enter a valid email address');
-      setIsSubmitting(false);
       return;
     }
-
-    // Validate first name
-    if (!firstName || firstName.trim() === '') {
+    if (!firstName.trim()) {
       setMessage('Please enter your first name');
-      setIsSubmitting(false);
       return;
     }
 
+    setIsSubmitting(true);
     try {
       const response = await fetch('/api/send-guide', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           email,
           firstName: firstName.trim(),
           valueIds: selectedValues.map(v => v.id),
+          [SPAM_TRAP_FIELD]: formData.get(SPAM_TRAP_FIELD) ?? '',
+          [STARTED_AT_FIELD]: formData.get(STARTED_AT_FIELD) ?? '',
         }),
       });
-
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
 
       if (response.ok) {
         setIsSuccess(true);
-        setMessage('Your guide is on its way.');
-        setTimeout(() => {
-          onSuccess();
-        }, 3500);
+        setTimeout(() => onSuccess(), 3500);
       } else {
         setMessage(data.error || 'Failed to send guide. Please try again.');
       }
@@ -73,124 +71,88 @@ export function EmailForm({
   };
 
   return (
-    <div className='fixed inset-0 z-50 flex items-center justify-center'>
-      {/* Backdrop */}
-      <div
-        className='absolute inset-0 bg-black/50 backdrop-blur-sm'
-        onClick={onCancel}
-        aria-hidden='true'
-      />
+    <Dialog.Root open onOpenChange={open => !open && onCancel()}>
+      <Dialog.Portal>
+        <Dialog.Overlay className='fixed inset-0 z-50 bg-[#0D0D0E]/60' />
+        <Dialog.Content className='fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-[2px] border border-[#E8E3D6] bg-white p-8 focus:outline-none'>
+          <Dialog.Close
+            className='absolute right-4 top-4 p-1 text-[#4A4740] transition-colors duration-150 hover:text-[#1A1915] focus:outline-none focus:ring-2 focus:ring-[#C9A84C]'
+            aria-label='Close'
+          >
+            <X className='h-5 w-5' strokeWidth={1.5} />
+          </Dialog.Close>
 
-      {/* Modal */}
-      <div className='relative bg-white rounded-[2px] shadow-xl max-w-md w-full mx-4 p-8'>
-        {/* Close Button */}
-        <button
-          onClick={onCancel}
-          className='absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors'
-          aria-label='Close modal'
-        >
-          <X className='w-6 h-6' />
-        </button>
-
-        {/* Content */}
-        <div>
           {!isSuccess ? (
             <>
-              <h2 className='text-2xl font-bold text-[#1A1915] font-display mb-4'>
-                Email Your Guide
-              </h2>
-              <p className='text-[#4A4740] font-body mb-6'>
-                Enter your email address to receive your personalised Bitcoin
-                Through Values guide.
-              </p>
-              <form onSubmit={handleSubmit} className='space-y-4'>
+              <Dialog.Title className='font-display font-medium text-[28px] leading-tight text-[#1A1915] mb-3'>
+                Email your guide
+              </Dialog.Title>
+              <Dialog.Description className='text-[15px] text-[#4A4740] mb-6'>
+                We will send your Bitcoin through values guide to this address.
+              </Dialog.Description>
+              <form onSubmit={handleSubmit} className='relative space-y-5' noValidate>
+                <SpamTrap />
                 <div>
-                  <label
-                    htmlFor='firstName'
-                    className='block text-sm font-medium text-[#1A1915] mb-2'
-                  >
-                    First Name <span className='text-red-500'>*</span>
+                  <label htmlFor={`${id}-first-name`} className={c.label}>
+                    First name
                   </label>
                   <input
                     type='text'
-                    id='firstName'
+                    id={`${id}-first-name`}
                     value={firstName}
                     onChange={e => setFirstName(e.target.value)}
-                    placeholder='Your first name'
+                    autoComplete='given-name'
                     required
-                    className='w-full px-4 py-3 border border-[#E8E3D6] rounded-[2px] focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:border-transparent font-body'
+                    maxLength={60}
+                    className={c.input}
                     disabled={isSubmitting}
                   />
                 </div>
                 <div>
-                  <label
-                    htmlFor='email'
-                    className='block text-sm font-medium text-[#1A1915] mb-2'
-                  >
-                    Email Address <span className='text-red-500'>*</span>
+                  <label htmlFor={`${id}-email`} className={c.label}>
+                    Email
                   </label>
                   <input
                     type='email'
-                    id='email'
+                    id={`${id}-email`}
                     value={email}
                     onChange={e => setEmail(e.target.value)}
-                    placeholder='your.email@example.com'
+                    autoComplete='email'
                     required
-                    className='w-full px-4 py-3 border border-[#E8E3D6] rounded-[2px] focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:border-transparent font-body'
+                    className={c.input}
                     disabled={isSubmitting}
                   />
                 </div>
-
-                <button
-                  type='submit'
-                  disabled={isSubmitting}
-                  className='w-full bg-[#0D0D0E] text-[#F5D67A] py-3 px-6 rounded-[2px] font-semibold hover:bg-[#1D1B17] transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer font-body text-base focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2'
-                >
-                  {isSubmitting ? 'Sending...' : 'Send Guide'}
+                <button type='submit' disabled={isSubmitting} className='btn-ink w-full'>
+                  {isSubmitting ? 'Sending…' : 'Send guide'}
                 </button>
+                {message && (
+                  <p className={`${c.error} mb-0`} role='alert'>
+                    {message}
+                  </p>
+                )}
               </form>
             </>
           ) : (
             <div className='text-center py-2' role='status'>
               {/* Gold diamond mark, echoing the diamond rules in the emails */}
-              <div
-                className='relative mx-auto mb-7 mt-3 flex h-16 w-16 items-center justify-center'
-                aria-hidden='true'
-              >
+              <div className='relative mx-auto mb-7 mt-3 flex h-16 w-16 items-center justify-center' aria-hidden='true'>
                 <span className='absolute inset-[9px] rotate-45 border border-[#C9A84C] bg-[#F4F1E8]' />
                 <span className='absolute inset-[15px] rotate-45 border border-[#C9A84C]/40' />
-                <svg
-                  className='relative h-5 w-5 text-[#7A5F20]'
-                  fill='none'
-                  stroke='currentColor'
-                  viewBox='0 0 24 24'
-                >
-                  <path
-                    strokeLinecap='square'
-                    strokeLinejoin='miter'
-                    strokeWidth={1.5}
-                    d='M5.5 12.5l4 4 9-9'
-                  />
+                <svg className='relative h-5 w-5 text-[#7A5F20]' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
+                  <path strokeLinecap='square' strokeLinejoin='miter' strokeWidth={1.5} d='M5.5 12.5l4 4 9-9' />
                 </svg>
               </div>
-              <p className='font-label text-[11px] uppercase tracking-[0.26em] text-[#7A5F20] mb-3'>
-                Sent
-              </p>
-              <h2 className='font-display font-medium text-[28px] leading-tight text-[#1A1915] mb-3'>
+              <p className='font-label text-[11px] uppercase tracking-[0.26em] text-[#7A5F20] mb-3'>Sent</p>
+              <Dialog.Title className='font-display font-medium text-[28px] leading-tight text-[#1A1915] mb-3'>
                 Your guide is on its way
-              </h2>
-              <p className='text-[15px] text-[#4A4740] font-body mb-0'>
-                It should reach {email} in the next few minutes.
-              </p>
+              </Dialog.Title>
+              <Dialog.Description className='text-[15px] text-[#4A4740] mb-0'>It is on its way to {email}.</Dialog.Description>
               <GoldRule width='sm' className='mt-7 justify-center' />
             </div>
           )}
-
-          {message && !isSuccess && (
-            <p className='mt-4 text-sm text-[#A33A3A]'>{message}</p>
-          )}
-        </div>
-      </div>
-    </div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }

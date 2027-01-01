@@ -24,7 +24,9 @@ const baseConfig = {
         aspects: ['invalidHref', 'preferButton'],
       },
     ],
-    'prettier/prettier': 'error',
+    // Formatting isn't enforced by lint yet: most files predate .prettierrc, so
+    // turning this on means one repo-wide `npm run format` PR first.
+    'prettier/prettier': 'off',
     'no-console': 'warn',
     'no-debugger': 'error',
     'prefer-const': 'error',

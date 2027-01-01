@@ -47,7 +47,6 @@ export const metadata: Metadata = {
     template: '%s | Bitcoin Treasury Solutions'
   },
   description: 'In-house Bitcoin training and executive coaching for Australian companies, SMEs and accounting firms. Independent, tailored to each organisation, in person.',
-  keywords: ['Corporate Bitcoin training', 'Bitcoin training Australia', 'Bitcoin executive coaching', 'Bitcoin training Melbourne', 'Bitcoin treasury policy', 'Bitcoin for accountants', 'Bitcoin for finance teams', 'Bitcoin self-custody for companies', 'Bitcoin governance'],
   authors: [{ name: 'Bitcoin Treasury Solutions', url: 'https://bitcointreasurysolutions.com.au' }],
   creator: 'Avuncular Group Pty Ltd',
   publisher: 'Bitcoin Treasury Solutions',
@@ -126,14 +125,6 @@ export default function RootLayout({
 
   return (
     <html lang='en-AU' className={`${cormorant.variable} ${playfairDisplay.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}>
-      <head>
-        <link rel="preconnect" href="https://www.youtube.com" />
-        <link rel="preconnect" href="https://img.youtube.com" />
-        <link rel="preconnect" href="https://calendly.com" />
-        <link rel="dns-prefetch" href="https://www.youtube.com" />
-        <link rel="dns-prefetch" href="https://img.youtube.com" />
-        <link rel="dns-prefetch" href="https://calendly.com" />
-      </head>
       <body className='min-h-screen flex flex-col antialiased bg-background text-foreground'>
         <script
           type="application/ld+json"
@@ -143,7 +134,7 @@ export default function RootLayout({
         />
         <a 
           href="#main-content" 
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#0D0D0E] focus:text-[#F5D67A] focus:rounded-[2px] focus:font-semibold focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#0D0D0E] focus:text-[#F5D67A] focus:rounded-[2px] focus:font-semibold focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2"
         >
           Skip to main content
         </a>

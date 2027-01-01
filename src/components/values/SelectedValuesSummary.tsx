@@ -14,11 +14,11 @@ export function SelectedValuesSummary({
   const count = selectedValues.length;
 
   return (
-    <div className='sticky top-4 z-10 bg-white border-2 border-[#E8E3D6] rounded-[2px] shadow-lg p-6 mb-8'>
+    <div className='sticky top-20 z-10 bg-white border border-[#E8E3D6] rounded-[2px] p-6 mb-8'>
       <div className='flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4'>
         <div className='flex-1'>
-          <h3 className='text-lg font-semibold text-[#1A1915] font-display mb-2'>
-            Selected Values
+          <h3 className='font-display font-medium text-[22px] text-[#1A1915] mb-2'>
+            Selected values
           </h3>
           {count > 0 ? (
             <div className='space-y-1'>
@@ -29,7 +29,7 @@ export function SelectedValuesSummary({
                 {selectedValues.map((value) => (
                   <span
                     key={value.id}
-                    className='inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#F4EBD0] text-[#5E4818] border border-[#EBDDB0]'
+                    className='inline-flex items-center px-3 py-1 rounded-[2px] text-xs font-medium bg-[#F4EBD0] text-[#5E4818] border border-[#EBDDB0]'
                   >
                     {value.title}
                   </span>
@@ -47,11 +47,11 @@ export function SelectedValuesSummary({
           disabled={count === 0}
           className={count === 0
             ? 'px-6 py-3 bg-[#E8E3D6] text-[#6B6860] font-semibold rounded-[2px] cursor-not-allowed font-body text-base'
-            : 'px-6 py-3 bg-[#0D0D0E] text-[#F5D67A] font-semibold rounded-[2px] hover:bg-[#1D1B17] transition-colors duration-300 font-body text-base focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2'
+            : 'px-6 py-3 bg-[#0D0D0E] text-[#F5D67A] font-semibold rounded-[2px] hover:bg-[#1D1B17] transition-colors duration-150 font-body text-base focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2'
           }
           aria-disabled={count === 0}
         >
-          Generate Guide
+          Generate guide
         </button>
       </div>
     </div>
