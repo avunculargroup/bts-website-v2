@@ -126,9 +126,6 @@ MAILJET_API_KEY=your_mailjet_api_key
 MAILJET_SECRET_KEY=your_mailjet_secret_key
 MAILJET_LIST_ID=your_mailjet_list_id            # The Treasury Note list
 MAILJET_MINUTE_LIST_ID=your_minute_waitlist_list_id  # Minute alpha waitlist
-
-# CoinGecko API (optional, for Bitcoin price data)
-COINGECKO_API_KEY=your_coingecko_api_key
 ```
 
 ### Development Server
