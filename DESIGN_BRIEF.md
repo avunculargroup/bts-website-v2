@@ -68,7 +68,7 @@ Headings are sentence case. Eyebrows are uppercase by style, written in sentence
 
 - **Corners:** 2px everywhere. No pill buttons, no large radii.
 - **Gold rule:** a thin gold line fading out each side with the solid gold block in the middle (`GoldRule`). Used above headings on dark sections, between a quote and its attribution, and in the footer.
-- **Gold block:** a small solid gold cube, drawn in CSS 3D without perspective (`GoldBlock`), shared with Minute. It turns slowly on its vertical axis and stands still at the isometric angle under Reduce Motion and in print. On the site it appears only in the gold rule. Emails keep the flat diamond, because email clients can't draw it.
+- **Gold block:** a small solid gold cube, drawn in CSS 3D without perspective (`GoldBlock`), shared with Minute. It turns slowly on its vertical axis and stands still at the isometric angle under Reduce Motion and in print. On the site it appears in the gold rule, and beside the name on left-aligned quote cards, where a rule would sit too short. Emails keep the flat diamond, because email clients can't draw it.
 - **No numerals:** cards and lists carry no Roman or other numbers. The heading leads.
 - **Shadows:** none. Separation comes from borders and background changes.
 - **Photography:** real photos of Carri and Chris teaching. Cropped tall (4:5) with a small uppercase caption. No stock photos of coins or charts.
