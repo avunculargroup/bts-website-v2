@@ -8,6 +8,11 @@ updates:
       day: monday
       timezone: Australia/Melbourne
     open-pull-requests-limit: 5
+    # Major versions can change how a package works, so those are upgraded by
+    # hand in their own PR. Dependabot opens minor and patch updates only.
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
     groups:
       minor-and-patch:
         update-types: [minor, patch]
