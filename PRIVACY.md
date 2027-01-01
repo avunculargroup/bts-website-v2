@@ -1,108 +1,79 @@
-### Privacy Policy
+# Privacy policy
 
-This Privacy Policy describes how Avuncular Group Pty Ltd ABN 82 683 088 173 trading as Bitcoin Treasury Solutions (the "Site", "BTS", "we", "us", or "our") collects, uses, and discloses your personal information when you visit our website, register for our services, attend our workshops, or otherwise communicate with us (collectively, the "Services"). For purposes of this Privacy Policy, "you" and "your" means you as the user of the Services, whether you are a client, workshop participant, website visitor, or another individual whose information we have collected pursuant to this Privacy Policy.
+Last updated: 1 January 2027
 
-Please read this Privacy Policy carefully. By using and accessing any of the Services, you agree to the collection, use, and disclosure of your information as described in this Privacy Policy. If you do not agree to this Privacy Policy, please do not use or access any of the Services.
+## Who we are and what this covers
 
-Changes to This Privacy Policy
-------------------------------
+Bitcoin Treasury Solutions (BTS, "we", "us") is a business name of Avuncular Group Pty Ltd, ABN 82 683 088 173, of Suite 513, 585 Little Collins Street, Melbourne VIC 3000.
 
-We may update this Privacy Policy from time to time, including to reflect changes to our practices or for other operational, legal, or regulatory reasons. We will post the revised Privacy Policy on the Site, update the "Last updated" date and take any other steps required by applicable law.
+This policy covers this website, bitcointreasurysolutions.com.au, its forms and the emails we send from it, and the training, coaching and facilitation we arrange with you. Minute, our subscription app, has its own privacy policy.
 
-How We Collect and Use Your Personal Information
-------------------------------------------------
+We handle personal information in line with the Privacy Act 1988 (Cth) and the Australian Privacy Principles, whether or not the small business exemption would apply to us.
 
-The information that we collect and use varies depending on how you interact with us. In addition to the specific uses set out below, we may use information we collect about you to communicate with you, provide the Services, comply with any applicable legal obligations, enforce any applicable terms of service, and to protect or defend the Services, our rights, and the rights of our users or others.
+## What we collect
 
-What Personal Information We Collect
-------------------------------------
+We collect only what we need for the thing you asked us to do.
 
-The types of personal information we obtain about you depends on how you interact with our Site and use our Services. When we use the term "personal information", we are referring to information that identifies, relates to, describes or can be associated with you. The following sections describe the categories and specific types of personal information we collect.
+- **Enquiries:** your name, work email, organisation, role, what you are interested in and anything you write in the message, when you send the enquiry form.
+- **The Treasury Note:** your email address, when you subscribe.
+- **The Minute waitlist:** your name, work email, organisation and role, when you join.
+- **The Bitcoin through values guide:** your first name, your email address and the values you chose, so we can email you the guide. We don't add you to any list for this.
+- **Training and coaching:** the names, roles and contact details of the people we work with, and notes we keep to prepare and deliver the engagement.
+- **Emails and calls:** what you tell us when you write to us or speak with us.
 
-Information We Collect Directly from You
-----------------------------------------
+To keep out automated spam, each form also sends two hidden fields: one that people never see, and the time the form appeared on the page. Neither identifies you.
 
-Information that you directly submit to us through our Services may include:
+We don't ask for, and don't want, your financial position, holdings or other sensitive information. If you include it in a message, we use it only to reply to you.
 
-*   Basic contact details including your name, address, phone number, email.
-*   Registration information for workshops, training sessions, and events including your name, organisation, job title, email address, phone number, and dietary requirements (where applicable).
-*   Payment information for workshop fees and consulting services, including billing address and payment confirmation.
-*   Information you provide when booking sessions or requesting consultations, including your interests, goals, and specific questions about Bitcoin and treasury management.
-*   Customer support information including the information you choose to include in communications with us, for example, when sending a message through the Services or filling out our contact form.
-*   Feedback and testimonials you provide about our services.
+## How we use it
 
-Some features of the Services may require you to directly provide us with certain information about yourself. You may elect not to provide this information, but doing so may prevent you from using or accessing these features.
+We use your personal information to:
 
-Information We Collect through Cookies
---------------------------------------
+- reply to your enquiry and arrange a call, training or coaching
+- send you The Treasury Note, if you subscribed
+- tell you about Minute when a place opens, if you joined the waitlist
+- email you the values guide you asked for
+- prepare and deliver the work we do with you, and keep records of it
+- meet our legal and tax obligations
 
-We also automatically collect certain information about your interaction with the Services ("Usage Data"). To do this, we may use cookies, pixels and similar technologies ("Cookies"). Usage Data may include information about how you access and use our Site, including device information, browser information, information about your network connection, your IP address and other information regarding your interaction with the Services.
+We send The Treasury Note and other marketing emails only to people who asked for them. Every one has an unsubscribe link, and you can also write to us to stop them.
 
-Information We Obtain from Third Parties
-----------------------------------------
+We don't sell your personal information, use it for advertising, or give it to any exchange, custodian, platform or product issuer.
 
-Finally, we may obtain information about you from third parties, including from vendors and service providers who may collect information on our behalf, such as:
+## Analytics and cookies
 
-*   Companies who support our Site and Services.
-*   Our payment processors, who collect payment information (e.g., bank account, credit or debit card information, billing address) to process your payment for workshops and services you have requested, in order to perform our contract with you.
-*   When you visit our Site, open or click on emails we send you, or interact with our Services or advertisements, we, or third parties we work with, may automatically collect certain information using online tracking technologies such as pixels, web beacons, software developer kits, third-party libraries, and cookies.
+We use Vercel Web Analytics and Speed Insights to count page views and measure how quickly pages load. They don't use cookies and don't identify you; we see totals, not individual visitors.
 
-How We Use Your Personal Information
--------------------------------------
+This website doesn't set its own cookies. Some pages embed YouTube videos in YouTube's privacy-enhanced mode, and YouTube may store information in your browser once you play one. Links to Calendly, LinkedIn, YouTube and other sites take you to services with their own privacy policies.
 
-*   Providing Educational Services. We use your personal information to provide you with our educational services, workshops, and consulting in order to perform our contract with you, including to process your registrations and payments, send you information about workshops and sessions you have booked, manage your attendance, and follow up with additional educational resources.
-*   Marketing and Communications. We use your personal information for marketing and promotional purposes, such as to send you information about upcoming workshops, educational content, newsletters, and promotional communications by email, text message or postal mail. This may include using your personal information to tailor our communications and services to your interests.
-*   Security and Fraud Prevention. We use your personal information to detect, investigate or take action regarding possible fraudulent, illegal or malicious activity. If you choose to use the Services and register for workshops, you are responsible for keeping your credentials safe. We highly recommend that you do not share your access details with anyone else. If you believe your information has been compromised, please contact us immediately.
-*   Communicating with you. We use your personal information to provide you with customer support and improve our Services. This is in our legitimate interests in order to be responsive to you, to provide effective services to you, and to maintain our business relationship with you.
+## Who we share it with, and where it is held
 
-Cookies
--------
+We share personal information only with the providers that run the website and our email for us, and only as much as each needs:
 
-Like many websites, we use Cookies on our Site. We use Cookies to power and improve our Site and our Services (including to remember your actions and preferences), to run analytics and better understand user interaction with the Services (in our legitimate interests to administer, improve and optimize the Services). We may also permit third parties and service providers to use Cookies on our Site to better tailor the services and content on our Site.
+- **Vercel** hosts this website and runs its forms. Form submissions are processed in the United States.
+- **Mailjet** sends our emails and holds The Treasury Note and Minute waitlist lists. It stores this information in the European Union.
+- **Our email provider** holds the enquiry emails the website sends to our team, and our correspondence with you.
 
-Most browsers automatically accept Cookies by default, but you can choose to set your browser to remove or reject Cookies through your browser controls. Please keep in mind that removing or blocking Cookies can negatively impact your user experience and may cause some of the Services, including certain features and general functionality, to work incorrectly or no longer be available.
+This means we disclose personal information overseas, mainly to the United States and the European Union. Before we do, we take reasonable steps to make sure each provider handles it in line with the Australian Privacy Principles.
 
-How We Disclose Personal Information
--------------------------------------
+We may also disclose personal information where the law requires it.
 
-In certain circumstances, we may disclose your personal information to third parties for legitimate purposes subject to this Privacy Policy. Such circumstances may include:
+## Security and how long we keep it
 
-*   With vendors or other third parties who perform services on our behalf (e.g., IT management, payment processing, data analytics, customer support, cloud storage, and event management).
-*   With business and marketing partners to provide services and communicate with you about our offerings. Our business and marketing partners will use your information in accordance with their own privacy notices.
-*   When you direct, request us or otherwise consent to our disclosure of certain information to third parties, or through your use of social media widgets or login integrations, with your consent.
-*   With our affiliates or otherwise within our corporate group, in our legitimate interests to run a successful business.
-*   In connection with a business transaction such as a merger or bankruptcy, to comply with any applicable legal obligations (including to respond to subpoenas, search warrants and similar requests), to enforce any applicable terms of service, and to protect or defend the Services, our rights, and the rights of our users or others.
+We limit who can see personal information to the people at BTS who need it, and our providers protect it with access controls and encrypted connections.
 
-Third Party Websites and Links
-------------------------------
+We keep enquiries and engagement records for as long as we need them to work with you, and then for as long as the law requires, for example for tax records. You can unsubscribe from The Treasury Note or leave the Minute waitlist at any time, and we will stop emailing you.
 
-Our Site may provide links to websites or other online platforms operated by third parties. If you follow links to sites not affiliated or controlled by us, you should review their privacy and security policies and other terms and conditions. We do not guarantee and are not responsible for the privacy or security of such sites, including the accuracy, completeness, or reliability of information found on these sites.
+## Your choices and rights
 
-Information you provide on public or semi-public venues, including information you share on third-party social networking platforms may also be viewable by other users of the Services and/or users of those third-party platforms without limitation as to its use by us or by a third party. Our inclusion of such links does not, by itself, imply any endorsement of the content on such platforms or of their owners or operators, except as disclosed on the Services.
+You can ask for a copy of the personal information we hold about you, or ask us to correct it. You can also ask us to delete it, and we will unless the law requires us to keep it. We will respond within 30 days.
 
-Children's Data
----------------
+You can deal with us without giving your name, for example by reading the website, but we need your contact details to reply to you or send you anything.
 
-The Services are not intended to be used by children, and we do not knowingly collect any personal information about children. If you are the parent or guardian of a child who has provided us with their personal information, you may contact us using the contact details set out below to request that it be deleted.
+## Questions and complaints
 
-As of the Effective Date of this Privacy Policy, we do not have actual knowledge that we "share" or "sell" (as those terms are defined in applicable law) personal information of individuals under 16 years of age.
+Write to us at enquiry@btreasury.com.au with any question or complaint about privacy. We will reply within 30 days. If you are not satisfied with our answer, you can complain to the Office of the Australian Information Commissioner at [oaic.gov.au](https://www.oaic.gov.au).
 
-Security and Retention of Your Information
-------------------------------------------
+## Changes to this policy
 
-Please be aware that no security measures are perfect or impenetrable, and we cannot guarantee "perfect security." In addition, any information you send to us may not be secure while in transit. We recommend that you do not use unsecured channels to communicate sensitive or confidential information to us.
-
-How long we retain your personal information depends on different factors, such as whether we need the information to provide the Services, comply with legal obligations, resolve disputes or enforce other applicable contracts and policies.
-
-Your Rights and Choices
------------------------
-
-Depending on where you live, you may have some or all of the rights listed below in relation to your personal information. However, these rights are not absolute, may apply only in certain circumstances and, in certain cases, we may decline your request as permitted by law.
-
-*   Right to Access / Know. You may have a right to request access to personal information that we hold about you, including details relating to the ways in which we use and share your information.
-*   Right to Delete. You may have a right to request that we delete personal information we maintain about you.
-*   Right to Correct. You may have a right to request that we correct inaccurate personal information we maintain about you.
-*   Right of Portability. You may have a right to receive a copy of the personal information we hold about you and to request that we transfer it to a third party, in certain circumstances and with certain exceptions.
-
-Contact: enquiry@btreasury.com.au  
-Last updated: January 9, 2025
+When we change this policy, we will post the new version here with a new date at the top. If a change matters for how we use information you have already given us, we will tell you by email first.
