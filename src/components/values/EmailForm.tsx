@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { X } from 'lucide-react';
 import { type Value } from '@/lib/values-data';
 import { GoldRule } from '@/components/po/GoldRule';
+import { SpamTrap } from '@/components/po/SpamTrap';
+import { SPAM_TRAP_FIELD, STARTED_AT_FIELD } from '@/lib/enquiry-types';
 
 interface EmailFormProps {
   selectedValues: Value[];
@@ -22,8 +24,9 @@ export function EmailForm({
   const [message, setMessage] = useState('');
   const [isSuccess, setIsSuccess] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const formData = new FormData(e.currentTarget);
     setIsSubmitting(true);
     setMessage('');
 
@@ -51,6 +54,8 @@ export function EmailForm({
           email,
           firstName: firstName.trim(),
           valueIds: selectedValues.map(v => v.id),
+          [SPAM_TRAP_FIELD]: formData.get(SPAM_TRAP_FIELD) ?? '',
+          [STARTED_AT_FIELD]: formData.get(STARTED_AT_FIELD) ?? '',
         }),
       });
 
@@ -103,7 +108,8 @@ export function EmailForm({
                 Enter your email address to receive your personalised Bitcoin
                 Through Values guide.
               </p>
-              <form onSubmit={handleSubmit} className='space-y-4'>
+              <form onSubmit={handleSubmit} className='relative space-y-4'>
+                <SpamTrap />
                 <div>
                   <label
                     htmlFor='firstName'

@@ -3,6 +3,7 @@
 import { useId, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { fieldClasses, type FieldTone } from './fields';
+import { SpamTrap } from './SpamTrap';
 
 interface TreasuryNoteSignupProps {
   tone?: FieldTone;
@@ -19,14 +20,14 @@ export function TreasuryNoteSignup({ tone = 'light', className }: TreasuryNoteSi
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
-    const email = new FormData(form).get('email');
+    const data = Object.fromEntries(new FormData(form).entries());
     setStatus('sending');
     setError('');
     try {
       const res = await fetch('/api/newsletter', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify(data),
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(body.error || 'Something went wrong. Please try again.');
@@ -47,7 +48,8 @@ export function TreasuryNoteSignup({ tone = 'light', className }: TreasuryNoteSi
   }
 
   return (
-    <form onSubmit={handleSubmit} className={cn('flex flex-col gap-3 sm:flex-row sm:items-end', className)}>
+    <form onSubmit={handleSubmit} className={cn('relative flex flex-col gap-3 sm:flex-row sm:items-end', className)}>
+      <SpamTrap />
       <div className='flex-1'>
         <label htmlFor={`${id}-email`} className={c.label}>
           Work email
