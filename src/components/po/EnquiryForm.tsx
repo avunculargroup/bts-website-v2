@@ -2,17 +2,9 @@
 
 import { useId, useState } from 'react';
 import { cn } from '@/lib/utils';
+import { enquiryTypes, type EnquiryType } from '@/lib/enquiry-types';
 import { fieldClasses, type FieldTone } from './fields';
-
-export const enquiryTypes = [
-  'In-house training',
-  'Executive coaching',
-  'Policy facilitation',
-  'Training for an accounting firm',
-  'Not sure yet',
-] as const;
-
-export type EnquiryType = (typeof enquiryTypes)[number];
+import { SpamTrap } from './SpamTrap';
 
 interface EnquiryFormProps {
   tone?: FieldTone;
@@ -68,7 +60,8 @@ export function EnquiryForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className={cn('grid gap-5 sm:grid-cols-2', className)}>
+    <form onSubmit={handleSubmit} className={cn('relative grid gap-5 sm:grid-cols-2', className)}>
+      <SpamTrap />
       <div>
         <label htmlFor={`${id}-name`} className={c.label}>
           Name

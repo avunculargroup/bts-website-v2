@@ -1,41 +1,45 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { z } from 'zod';
 import { values } from '@/lib/values-data';
 import { escapeHtml } from '@/lib/escape-html';
 import { SITE_URL } from '@/lib/site';
 import { button, diamondRule, emailStyles, eyebrow, heading, paragraph, renderEmail, emailInlinedAttachments } from '@/lib/email/layout';
+import { emailField, looksLikeBot, parseForm, personName, spamFields } from '@/lib/form-validation';
+import { PUBLIC_SENDER, mailjetHeaders, sendEmail } from '@/lib/mailjet';
+
+const schema = z.object({
+  email: emailField,
+  firstName: personName('first name', 60),
+  valueIds: z.array(z.string().max(80)).max(50, { error: 'Please choose fewer values' }),
+  ...spamFields,
+});
 
 /**
  * Emails a "Bitcoin through values" guide.
  *
  * The guide is built here from the values the person ticked (by id), so the
- * email only ever contains the site's own guide text.
+ * email only ever contains the site's own guide text. The first name is the
+ * only visitor text in it, and personName() keeps it to letters.
  */
 export async function POST(request: NextRequest) {
   try {
-    const { email, firstName, valueIds } = await request.json();
+    const parsed = await parseForm(request, schema);
+    if (!parsed.ok) return parsed.response;
+    const { email, firstName, valueIds } = parsed.data;
+    if (looksLikeBot(parsed.data)) return NextResponse.json({ success: true });
 
-    if (!email || typeof email !== 'string' || !email.includes('@')) {
-      return NextResponse.json({ error: 'Please enter a valid email address' }, { status: 400 });
-    }
-    if (!firstName || typeof firstName !== 'string' || firstName.trim() === '') {
-      return NextResponse.json({ error: 'Please enter your first name' }, { status: 400 });
-    }
-
-    const ids = Array.isArray(valueIds) ? valueIds.map(String) : [];
-    const chosen = values.filter((v) => ids.includes(v.id));
+    const chosen = values.filter((v) => valueIds.includes(v.id));
     if (chosen.length === 0) {
       return NextResponse.json({ error: 'Please choose at least one value' }, { status: 400 });
     }
 
-    const MAILJET_API_KEY = process.env.MAILJET_API_KEY;
-    const MAILJET_SECRET_KEY = process.env.MAILJET_SECRET_KEY;
-    if (!MAILJET_API_KEY || !MAILJET_SECRET_KEY) {
+    const headers = mailjetHeaders();
+    if (!headers) {
       console.error('Mailjet environment variables not configured');
       return NextResponse.json({ error: 'Email service not configured' }, { status: 500 });
     }
-    const credentials = Buffer.from(`${MAILJET_API_KEY}:${MAILJET_SECRET_KEY}`).toString('base64');
 
-    const name = firstName.trim().slice(0, 60);
+    const name = firstName;
     const { colours: c, serif, sans } = emailStyles;
 
     const sections = chosen
@@ -98,28 +102,16 @@ export async function POST(request: NextRequest) {
       'General information only. Nothing in this email is financial, legal or tax advice.',
     ].join('\n');
 
-    const mailjetResponse = await fetch('https://api.mailjet.com/v3.1/send', {
-      method: 'POST',
-      headers: { Authorization: `Basic ${credentials}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        Messages: [
-          {
-            From: { Email: 'noreply@btreasury.com.au', Name: 'Bitcoin Treasury Solutions' },
-            To: [{ Email: email, Name: name }],
-            Subject: 'Your Bitcoin through values guide',
-            HTMLPart: html,
-            TextPart: text,
-            InlinedAttachments: emailInlinedAttachments,
-          },
-        ],
-      }),
+    const sent = await sendEmail(headers, {
+      From: PUBLIC_SENDER,
+      To: [{ Email: email, Name: name }],
+      Subject: 'Your Bitcoin through values guide',
+      HTMLPart: html,
+      TextPart: text,
+      InlinedAttachments: emailInlinedAttachments,
     });
 
-    if (!mailjetResponse.ok) {
-      const errorData = await mailjetResponse.json().catch(() => ({}));
-      console.error('Mailjet API error:', errorData);
-      return NextResponse.json({ error: 'Failed to send guide. Please try again.' }, { status: 500 });
-    }
+    if (!sent) return NextResponse.json({ error: 'Failed to send guide. Please try again.' }, { status: 500 });
 
     return NextResponse.json({ success: true });
   } catch (error) {

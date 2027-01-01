@@ -3,6 +3,7 @@
 import { useId, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { fieldClasses, type FieldTone } from './fields';
+import { SpamTrap } from './SpamTrap';
 
 interface MinuteWaitlistProps {
   tone?: FieldTone;
@@ -47,7 +48,8 @@ export function MinuteWaitlist({ tone = 'light', className }: MinuteWaitlistProp
   }
 
   return (
-    <form onSubmit={handleSubmit} className={cn('grid gap-4 sm:grid-cols-2', className)}>
+    <form onSubmit={handleSubmit} className={cn('relative grid gap-4 sm:grid-cols-2', className)}>
+      <SpamTrap />
       <div>
         <label htmlFor={`${id}-name`} className={c.label}>
           Name
