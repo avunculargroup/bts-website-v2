@@ -75,8 +75,10 @@ export default function CoachingPage() {
           </h2>
           <div className='space-y-5 text-[#4A4740]'>
             <p>
-              Carri Crawford has coached executives for 20 years, after 20 years in financial services. Sessions start
-              from the decision in front of you and the questions you are being asked.
+              Carri Crawford coaches leaders and technical experts to communicate clearly and with confidence, whether
+              they are speaking to a board, investors or their own team. She has been part of the Bitcoin space and
+              understands it well, so sessions cover what you need to know about Bitcoin and how to explain it to the people
+              you answer to.
             </p>
             <p>
               We agree the number and rhythm of sessions with you at the start. We meet in person in Melbourne, and
