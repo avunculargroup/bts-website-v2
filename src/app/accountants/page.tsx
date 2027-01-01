@@ -20,17 +20,14 @@ export const metadata: Metadata = pageMetadata({
 
 const areas = [
   {
-    numeral: 'I',
     title: 'What it is and isn’t',
     body: 'A clear picture of the network and the asset, so your staff can explain it without overstating or dismissing it.',
   },
   {
-    numeral: 'II',
     title: 'Sourced answers',
     body: 'The common client questions on tax, record keeping and custody, answered with Australian sources your team can check.',
   },
   {
-    numeral: 'III',
     title: 'Risks in context',
     body: 'Volatility, custody failures and scams, set against how clients actually hold bitcoin, so the conversation stays grounded.',
   },
@@ -74,9 +71,6 @@ export default function AccountantsPage() {
           <div className='grid gap-6 md:grid-cols-3'>
             {areas.map((a) => (
               <article key={a.title} className='bg-white border border-[#E8E3D6] rounded-[2px] p-8'>
-                <p className='font-display italic text-[24px] text-[#7A5F20] mb-3' aria-hidden='true'>
-                  {a.numeral}
-                </p>
                 <h3 className='font-display font-medium text-[24px] text-[#1A1915] mb-3'>{a.title}</h3>
                 <p className='text-[15px] text-[#4A4740] mb-0'>{a.body}</p>
               </article>
