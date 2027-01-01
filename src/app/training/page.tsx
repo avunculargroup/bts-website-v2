@@ -5,6 +5,7 @@ import { Container } from '@/components/Container';
 import { Masthead } from '@/components/po/Masthead';
 import { Eyebrow } from '@/components/po/Eyebrow';
 import { GoldRule } from '@/components/po/GoldRule';
+import { GoldBlock } from '@/components/po/GoldBlock';
 import { EnquiryForm } from '@/components/po/EnquiryForm';
 import { generateBreadcrumbSchema } from '@/lib/structured-data';
 import { site } from '@/lib/site';
@@ -115,15 +116,19 @@ export default function TrainingPage() {
           <figure className='m-0 self-center bg-[#0D0D0E] rounded-[2px] p-10 sm:p-12'>
             <blockquote className='m-0'>
               <p className='font-display italic font-medium text-[24px] leading-[1.4] text-[#F4F0E6] mb-8'>
-                &ldquo;The workshop will further my business/SMSF confidence in investing in bitcoin. It will help me to
+                &ldquo;The workshop has furthered my business/SMSF confidence in investing in bitcoin. It will help me to
                 ride out the market volatility. Well presented with much knowledge gained.&rdquo;
               </p>
             </blockquote>
-            <GoldRule className='mb-5' width='sm' />
-            <figcaption className='text-sm text-[#BDB7AA]'>
-              <span className='font-semibold text-[#F4F0E6]'>Lochlan McNally</span>
-              <span aria-hidden='true'> · </span>
-              Manager, Budget and Finance, Mining and Automotive Skills Alliance
+            <figcaption className='flex items-start gap-3 text-sm text-[#BDB7AA]'>
+              <span className='mt-px'>
+                <GoldBlock size={20} />
+              </span>
+              <span>
+                <span className='font-semibold text-[#F4F0E6]'>Lochlan McNally</span>
+                <span aria-hidden='true'> · </span>
+                Manager, Budget and Finance, Mining and Automotive Skills Alliance
+              </span>
             </figcaption>
           </figure>
         </Container>

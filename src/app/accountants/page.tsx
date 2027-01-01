@@ -3,7 +3,7 @@ import { pageMetadata } from '@/lib/seo';
 import { Container } from '@/components/Container';
 import { Masthead } from '@/components/po/Masthead';
 import { Eyebrow } from '@/components/po/Eyebrow';
-import { GoldRule } from '@/components/po/GoldRule';
+import { GoldBlock } from '@/components/po/GoldBlock';
 import { EnquiryForm } from '@/components/po/EnquiryForm';
 import { VideoEmbed } from '@/components/po/VideoEmbed';
 import { generateBreadcrumbSchema, generateVideoSchema } from '@/lib/structured-data';
@@ -89,11 +89,15 @@ export default function AccountantsPage() {
                 at a really good time, meeting Carri and the team.&rdquo;
               </p>
             </blockquote>
-            <GoldRule className='mb-5' width='sm' />
-            <figcaption className='text-sm text-[#BDB7AA]'>
-              <span className='font-semibold text-[#F4F0E6]'>Sevan Tuna</span>
-              <span aria-hidden='true'> · </span>
-              Managing Director, Alexander Spencer
+            <figcaption className='flex items-start gap-3 text-sm text-[#BDB7AA]'>
+              <span className='mt-px'>
+                <GoldBlock size={20} />
+              </span>
+              <span>
+                <span className='font-semibold text-[#F4F0E6]'>Sevan Tuna</span>
+                <span aria-hidden='true'> · </span>
+                Managing Director, Alexander Spencer
+              </span>
             </figcaption>
           </figure>
         </Container>
