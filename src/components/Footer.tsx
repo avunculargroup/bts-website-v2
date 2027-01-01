@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Container } from '@/components/Container';
-import { DiamondRule } from '@/components/po/DiamondRule';
+import { GoldRule } from '@/components/po/GoldRule';
 import { legalLine, site } from '@/lib/site';
 
 const columns = [
@@ -77,7 +77,7 @@ export function Footer() {
           ))}
         </div>
 
-        <DiamondRule className='justify-center my-12' width='lg' />
+        <GoldRule className='justify-center my-12' width='lg' />
 
         <div className='flex flex-col gap-4 text-[13px] text-[#A9A396] md:flex-row md:items-start md:justify-between'>
           <p className='m-0 max-w-2xl leading-relaxed'>

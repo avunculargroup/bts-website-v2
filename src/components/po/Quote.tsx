@@ -1,5 +1,5 @@
 import { Container } from '@/components/Container';
-import { DiamondRule } from './DiamondRule';
+import { GoldRule } from './GoldRule';
 
 interface QuoteProps {
   quote: string;
@@ -24,7 +24,7 @@ export function Quote({ quote, name, role, tone = 'dark' }: QuoteProps) {
               &ldquo;{quote}&rdquo;
             </p>
           </blockquote>
-          <DiamondRule className='justify-center mb-5' width='sm' />
+          <GoldRule className='justify-center mb-5' width='sm' />
           <figcaption className={`text-sm ${dark ? 'text-[#BDB7AA]' : 'text-[#4A4740]'}`}>
             <span className={`font-semibold ${dark ? 'text-[#F4F0E6]' : 'text-[#1A1915]'}`}>{name}</span>
             <span aria-hidden='true'> · </span>
