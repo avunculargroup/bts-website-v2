@@ -27,7 +27,6 @@ const principles = [
 
 const audiences = [
   {
-    numeral: 'I',
     title: 'Companies and SMEs',
     body: 'You know your business, your treasury and your criteria. We bring the Bitcoin side.',
     topics: ['Treasury role', 'Governance policy', 'Purchase, storage and succession'],
@@ -35,7 +34,6 @@ const audiences = [
     href: '/training',
   },
   {
-    numeral: 'II',
     title: 'Accounting firms',
     body: 'Your clients are already asking. We help your staff answer with confidence.',
     topics: ['What it is and isn’t', 'Sourced answers', 'Risks in context'],
@@ -120,9 +118,6 @@ export default function Home() {
           <div className='grid gap-6 md:grid-cols-2'>
             {audiences.map((a) => (
               <article key={a.title} className='bg-white border border-[#E8E3D6] rounded-[2px] p-8 sm:p-10 flex flex-col'>
-                <p className='font-display italic text-[28px] text-[#7A5F20] mb-4' aria-hidden='true'>
-                  {a.numeral}
-                </p>
                 <h3 className='font-display font-medium text-[30px] text-[#1A1915] mb-3'>{a.title}</h3>
                 <p className='text-[#4A4740] mb-6'>{a.body}</p>
                 <p className='text-[13px] text-[#6B6860] tracking-wide mb-8'>{a.topics.join(' · ')}</p>

@@ -19,17 +19,14 @@ export const metadata: Metadata = pageMetadata({
 
 const principles = [
   {
-    numeral: 'I',
     title: 'We teach, we do not sell',
     body: 'We sell no product and give no financial advice. Our job is to help your people understand Bitcoin well enough to make their own decisions.',
   },
   {
-    numeral: 'II',
     title: 'Careful by nature',
     body: 'We are risk-averse, and we say so. We talk about what can go wrong as plainly as what Bitcoin is for.',
   },
   {
-    numeral: 'III',
     title: 'In person',
     body: 'Trust is earned face to face. We are based in Melbourne, work at your offices, and travel interstate on request.',
   },
@@ -113,9 +110,6 @@ export default function AboutPage() {
           <div className='grid gap-6 md:grid-cols-3'>
             {principles.map((p) => (
               <article key={p.title} className='border border-[#2C2A25] rounded-[2px] p-8'>
-                <p className='font-display italic text-[24px] text-[#D8B65E] mb-3' aria-hidden='true'>
-                  {p.numeral}
-                </p>
                 <h3 className='font-display font-medium text-[24px] text-[#F4F0E6] mb-3'>{p.title}</h3>
                 <p className='text-[15px] text-[#BDB7AA] mb-0'>{p.body}</p>
               </article>

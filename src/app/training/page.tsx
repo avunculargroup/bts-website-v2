@@ -20,22 +20,18 @@ export const metadata: Metadata = pageMetadata({
 
 const topics = [
   {
-    numeral: 'i.',
     title: 'The network and the asset',
     body: 'What Bitcoin is, how it settles, and what it is not.',
   },
   {
-    numeral: 'ii.',
     title: 'Accepting and storing',
     body: 'Receiving bitcoin as a business, and the choice between a custodian and holding it yourself.',
   },
   {
-    numeral: 'iii.',
     title: 'Self-custody in practice',
     body: 'Keys, multi-signature set-ups and succession, for the people who will sign.',
   },
   {
-    numeral: 'iv.',
     title: 'Governance and reporting',
     body: 'Treasury policy, accounting treatment and disclosure, with Australian sources.',
   },
@@ -84,9 +80,6 @@ export default function TrainingPage() {
           <div className='grid gap-px bg-[#E8E3D6] border border-[#E8E3D6] sm:grid-cols-2'>
             {topics.map((t) => (
               <div key={t.title} className='bg-white p-8 sm:p-10'>
-                <p className='font-display italic text-[22px] text-[#7A5F20] mb-3' aria-hidden='true'>
-                  {t.numeral}
-                </p>
                 <h3 className='font-display font-medium text-[26px] text-[#1A1915] mb-2'>{t.title}</h3>
                 <p className='text-[15px] text-[#4A4740] mb-0'>{t.body}</p>
               </div>
