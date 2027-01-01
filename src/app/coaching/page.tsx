@@ -19,17 +19,14 @@ export const metadata: Metadata = pageMetadata({
 
 const reasons = [
   {
-    numeral: 'I',
     title: 'Before a board conversation',
     body: 'Work through the questions your board is likely to ask, and what a sensible answer looks like for your organisation.',
   },
   {
-    numeral: 'II',
     title: 'While a decision is forming',
     body: 'Test your thinking on treasury, custody and governance with people who know the subject, privately.',
   },
   {
-    numeral: 'III',
     title: 'As the topic moves',
     body: 'Keep up with changes in regulation, accounting and the network without having to follow them daily.',
   },
@@ -62,9 +59,6 @@ export default function CoachingPage() {
           <div className='grid gap-6 md:grid-cols-3'>
             {reasons.map((r) => (
               <article key={r.title} className='bg-white border border-[#E8E3D6] rounded-[2px] p-8'>
-                <p className='font-display italic text-[24px] text-[#7A5F20] mb-3' aria-hidden='true'>
-                  {r.numeral}
-                </p>
                 <h3 className='font-display font-medium text-[24px] text-[#1A1915] mb-3'>{r.title}</h3>
                 <p className='text-[15px] text-[#4A4740] mb-0'>{r.body}</p>
               </article>
