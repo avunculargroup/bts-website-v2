@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
 import { type Value } from '@/lib/values-data';
-import { DiamondRule } from '@/components/po/DiamondRule';
+import { GoldRule } from '@/components/po/GoldRule';
 
 interface EmailFormProps {
   selectedValues: Value[];
@@ -152,7 +152,7 @@ export function EmailForm({
             </>
           ) : (
             <div className='text-center py-2' role='status'>
-              {/* Gold diamond mark, echoing the diamond rules on the site and in the emails */}
+              {/* Gold diamond mark, echoing the diamond rules in the emails */}
               <div
                 className='relative mx-auto mb-7 mt-3 flex h-16 w-16 items-center justify-center'
                 aria-hidden='true'
@@ -182,7 +182,7 @@ export function EmailForm({
               <p className='text-[15px] text-[#4A4740] font-body mb-0'>
                 It should reach {email} in the next few minutes.
               </p>
-              <DiamondRule width='sm' className='mt-7 justify-center' />
+              <GoldRule width='sm' className='mt-7 justify-center' />
             </div>
           )}
 

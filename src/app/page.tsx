@@ -4,7 +4,7 @@ import { pageMetadata } from '@/lib/seo';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import { Container } from '@/components/Container';
-import { DiamondRule } from '@/components/po/DiamondRule';
+import { GoldRule } from '@/components/po/GoldRule';
 import { Eyebrow } from '@/components/po/Eyebrow';
 import { Quote } from '@/components/po/Quote';
 import { NoteAndMinute } from '@/components/po/NoteAndMinute';
@@ -75,7 +75,7 @@ export default function Home() {
       {/* Hero */}
       <section className='bg-charcoal-glow text-[#F4F0E6]'>
         <Container maxWidth='5xl' className='pt-24 pb-20 sm:pt-32 sm:pb-28 text-center'>
-          <DiamondRule className='justify-center mb-8' />
+          <GoldRule className='justify-center mb-8' />
           <Eyebrow tone='dark'>Corporate training and executive coaching</Eyebrow>
           <h1 className='font-display font-medium text-[46px] leading-[1.04] sm:text-[72px] text-[#F4F0E6] mb-7'>
             Bitcoin, <em className='text-gold-gradient font-medium'>explained</em>

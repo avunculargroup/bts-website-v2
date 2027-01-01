@@ -3,7 +3,7 @@ import { pageMetadata } from '@/lib/seo';
 import { Container } from '@/components/Container';
 import { Masthead } from '@/components/po/Masthead';
 import { Eyebrow } from '@/components/po/Eyebrow';
-import { DiamondRule } from '@/components/po/DiamondRule';
+import { GoldRule } from '@/components/po/GoldRule';
 import { EnquiryForm } from '@/components/po/EnquiryForm';
 import { generateBreadcrumbSchema } from '@/lib/structured-data';
 import { site } from '@/lib/site';
@@ -99,7 +99,7 @@ export default function CoachingPage() {
       <section id='enquire' className='bg-charcoal-glow scroll-mt-20'>
         <Container maxWidth='4xl' className='py-20 sm:py-28'>
           <div className='text-center mb-12'>
-            <DiamondRule className='justify-center mb-8' />
+            <GoldRule className='justify-center mb-8' />
             <h2 className='font-display font-medium text-[34px] sm:text-[44px] leading-tight text-[#F4F0E6] mb-4'>
               Start with a conversation
             </h2>
