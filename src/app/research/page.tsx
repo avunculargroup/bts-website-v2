@@ -9,7 +9,7 @@ import { Eyebrow } from '@/components/po/Eyebrow';
 import { VideoEmbed } from '@/components/po/VideoEmbed';
 import { NoteAndMinute } from '@/components/po/NoteAndMinute';
 import { faqData } from '@/lib/faq';
-import { generateBreadcrumbSchema, generateVideoSchema } from '@/lib/structured-data';
+import { generateBreadcrumbSchema } from '@/lib/structured-data';
 
 export const metadata: Metadata = pageMetadata({
   path: '/research',
@@ -84,13 +84,10 @@ export default function ResearchPage() {
       acceptedAnswer: { '@type': 'Answer', text: faq.answer },
     })),
   };
-  const videoSchemas = videos.map((v) =>
-    generateVideoSchema({ name: v.title, description: v.description, videoId: v.id })
-  );
 
   return (
     <>
-      {[breadcrumb, faqSchema, ...videoSchemas].map((schema, i) => (
+      {[breadcrumb, faqSchema].map((schema, i) => (
         <script key={i} type='application/ld+json' dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
 
@@ -116,7 +113,7 @@ export default function ResearchPage() {
                 rel='noopener noreferrer'
                 className='group flex flex-col bg-white border border-[#E8E3D6] rounded-[2px] overflow-hidden text-[#1A1915] hover:text-[#1A1915] hover:border-[#C9A84C] transition-colors'
               >
-                <Image src={r.image} alt='' width={600} height={340} className='w-full aspect-[16/9] object-cover' />
+                <Image src={r.image} alt='' width={600} height={340} sizes='(min-width: 1200px) 360px, (min-width: 768px) 33vw, 100vw' className='w-full aspect-[16/9] object-cover' />
                 <div className='p-7 flex flex-col flex-1'>
                   <p className='font-label text-[10.5px] uppercase tracking-[0.22em] text-[#7A5F20] mb-3'>
                     {r.type} · {r.source}

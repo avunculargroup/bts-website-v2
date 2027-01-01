@@ -7,13 +7,18 @@ export interface BreadcrumbItem {
   url: string;
 }
 
+/**
+ * Video details for a VideoObject. Google needs a real upload date and
+ * duration to show a video result, so both are required: copy them from the
+ * video's YouTube page (uploadDate as YYYY-MM-DD, duration as ISO 8601, e.g. PT12M30S).
+ */
 export interface VideoObjectData {
   name: string;
   description: string;
   videoId: string;
+  uploadDate: string;
+  duration: string;
   thumbnailUrl?: string;
-  uploadDate?: string;
-  duration?: string;
 }
 
 /**
@@ -52,7 +57,8 @@ export function generateVideoSchema(data: VideoObjectData) {
     "name": data.name,
     "description": data.description,
     "thumbnailUrl": thumbnailUrl,
-    "duration": data.duration || "PT5M", // Default 5 minutes if not provided
+    "duration": data.duration,
+    "uploadDate": data.uploadDate,
     "contentUrl": contentUrl,
     "embedUrl": embedUrl,
     "publisher": {
@@ -64,12 +70,6 @@ export function generateVideoSchema(data: VideoObjectData) {
       }
     }
   };
-
-  // Only include uploadDate if explicitly provided to avoid hydration mismatches
-  // Using new Date() as default would generate different values on server vs client
-  if (data.uploadDate) {
-    schema.uploadDate = data.uploadDate;
-  }
 
   return schema;
 }

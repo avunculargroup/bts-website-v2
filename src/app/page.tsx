@@ -147,6 +147,7 @@ export default function Home() {
                   alt={`Portrait of ${d.name}`}
                   width={320}
                   height={320}
+                  sizes='200px'
                   className='mx-auto w-full max-w-[200px] aspect-square rounded-full object-cover ring-1 ring-[#C9A84C] ring-offset-4 ring-offset-[#FAFAF8]'
                 />
                 <figcaption className='mt-5'>

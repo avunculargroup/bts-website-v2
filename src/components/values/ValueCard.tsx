@@ -17,11 +17,11 @@ export function ValueCard({ value, isSelected, onToggle }: ValueCardProps) {
       type='button'
       onClick={onToggle}
       className={cn(
-        'w-full p-6 rounded-[2px] border-2 transition-all duration-200 text-left',
-        'hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2',
+        'w-full p-6 rounded-[2px] border transition-colors duration-150 text-left',
+        'focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2',
         isSelected
-          ? 'border-[#C9A84C] bg-[#FBF7EA] shadow-sm'
-          : 'border-[#E8E3D6] bg-white shadow-sm hover:border-[#D9D3C3]'
+          ? 'border-[#C9A84C] bg-[#FBF7EA]'
+          : 'border-[#E8E3D6] bg-white hover:border-[#C9A84C]'
       )}
       aria-pressed={isSelected}
       aria-label={`${isSelected ? 'Deselect' : 'Select'} ${value.title}`}
@@ -36,7 +36,7 @@ export function ValueCard({ value, isSelected, onToggle }: ValueCardProps) {
           <Icon className='w-6 h-6' />
         </div>
         <div className='flex-1 min-w-0'>
-          <h3 className='text-lg font-semibold text-[#1A1915] font-display mb-2'>
+          <h3 className='font-display font-medium text-[22px] leading-snug text-[#1A1915] mb-2'>
             {value.title}
           </h3>
           <p className='text-sm text-[#4A4740] font-body leading-relaxed'>
@@ -46,7 +46,7 @@ export function ValueCard({ value, isSelected, onToggle }: ValueCardProps) {
         <div className='flex-shrink-0'>
           <div
             className={cn(
-              'w-6 h-6 rounded border-2 flex items-center justify-center transition-colors',
+              'w-6 h-6 rounded-[2px] border-2 flex items-center justify-center transition-colors',
               isSelected
                 ? 'border-[#C9A84C] bg-[#C9A84C]'
                 : 'border-[#D9D3C3] bg-white'
@@ -60,8 +60,8 @@ export function ValueCard({ value, isSelected, onToggle }: ValueCardProps) {
                 viewBox='0 0 24 24'
               >
                 <path
-                  strokeLinecap='round'
-                  strokeLinejoin='round'
+                  strokeLinecap='square'
+                  strokeLinejoin='miter'
                   strokeWidth={3}
                   d='M5 13l4 4L19 7'
                 />
