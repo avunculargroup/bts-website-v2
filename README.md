@@ -147,6 +147,16 @@ npm run build
 npm run start
 ```
 
+### Checks
+
+```bash
+npm run lint
+npm run type-check
+npm test
+```
+
+GitHub Actions runs all three, plus a build, on every pull request into `dev` or `main` (`.github/workflows/ci.yml`). Tests live beside the code as `*.test.ts` and use Vitest.
+
 ---
 
 ## 📁 Project Structure
