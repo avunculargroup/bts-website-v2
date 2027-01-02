@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
+import Image from 'next/image';
 import { Container } from '@/components/Container';
 import { Masthead } from '@/components/po/Masthead';
 import { Eyebrow } from '@/components/po/Eyebrow';
@@ -68,26 +69,44 @@ export default function CoachingPage() {
       </section>
 
       <section className='bg-[#F4F1E8]'>
-        <Container maxWidth='4xl' className='py-20 sm:py-24'>
-          <Eyebrow>How it works</Eyebrow>
-          <h2 className='font-display font-medium text-[32px] sm:text-[40px] leading-tight text-[#1A1915] mb-6'>
-            Coaching with Carri Crawford
-          </h2>
-          <div className='space-y-5 text-[#4A4740]'>
-            <p>
-              Carri Crawford began her career in finance, and now coaches leaders and technical experts to communicate
-              clearly and with confidence, whether they are speaking to a board, investors or their own team. She has been part of the Bitcoin space and
-              understands it well, so sessions cover what you need to know about Bitcoin and how to explain it to the people
-              you answer to.
-            </p>
-            <p>
-              We agree the number and rhythm of sessions with you at the start. We meet in person in Melbourne, and
-              interstate on request.
-            </p>
-            <p className='mb-0'>
-              We teach and we listen. We do not sell products or tell you what to buy, and nothing we say is financial
-              advice.
-            </p>
+        <Container
+          maxWidth='6xl'
+          className='py-20 sm:py-24 grid gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16 md:items-center'
+        >
+          <figure className='m-0 max-w-md mx-auto w-full md:max-w-none'>
+            <Image
+              src='/images/coaching/carri-presenting.jpg'
+              alt='Carri Crawford presenting to an audience, pointing to a slide'
+              width={1200}
+              height={1500}
+              sizes='(min-width: 768px) 40vw, 100vw'
+              className='w-full aspect-[4/5] object-cover rounded-[2px]'
+            />
+            <figcaption className='mt-3 font-label text-[10px] uppercase tracking-[0.22em] text-[#7A5F20]'>
+              Carri Crawford presenting
+            </figcaption>
+          </figure>
+          <div>
+            <Eyebrow>How it works</Eyebrow>
+            <h2 className='font-display font-medium text-[32px] sm:text-[40px] leading-tight text-[#1A1915] mb-6'>
+              Coaching with Carri Crawford
+            </h2>
+            <div className='space-y-5 text-[#4A4740]'>
+              <p>
+                Carri Crawford began her career in finance, and now coaches leaders and technical experts to communicate
+                clearly and with confidence, whether they are speaking to a board, investors or their own team. She has been
+                part of the Bitcoin space and understands it well, so sessions cover what you need to know about Bitcoin and
+                how to explain it to the people you answer to.
+              </p>
+              <p>
+                We agree the number and rhythm of sessions with you at the start. We meet in person in Melbourne, and
+                interstate on request.
+              </p>
+              <p className='mb-0'>
+                We teach and we listen. We do not sell products or tell you what to buy, and nothing we say is financial
+                advice.
+              </p>
+            </div>
           </div>
         </Container>
       </section>
