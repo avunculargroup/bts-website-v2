@@ -52,7 +52,7 @@ export function TreasuryNoteSignup({ tone = 'light', className }: TreasuryNoteSi
       <SpamTrap />
       <div className='flex-1'>
         <label htmlFor={`${id}-email`} className={c.label}>
-          Work email
+          Email
         </label>
         <input id={`${id}-email`} name='email' type='email' required autoComplete='email' className={c.input} />
       </div>

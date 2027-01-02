@@ -14,9 +14,9 @@ We handle personal information in line with the Privacy Act 1988 (Cth) and the A
 
 We collect only what we need for the thing you asked us to do.
 
-- **Enquiries:** your name, work email, organisation, role, what you are interested in and anything you write in the message, when you send the enquiry form.
+- **Enquiries:** your name, email, organisation, role, what you are interested in and anything you write in the message, when you send the enquiry form.
 - **The Treasury Note:** your email address, when you subscribe.
-- **The Minute waitlist:** your name, work email, organisation and role, when you join.
+- **The Minute waitlist:** your name, email, organisation and role, when you join.
 - **The Bitcoin through values guide:** your first name, your email address and the values you chose, so we can email you the guide. We don't add you to any list for this.
 - **Training and coaching:** the names, roles and contact details of the people we work with, and notes we keep to prepare and deliver the engagement.
 - **Emails and calls:** what you tell us when you write to us or speak with us.
