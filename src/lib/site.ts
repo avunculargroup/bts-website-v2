@@ -59,7 +59,7 @@ export const founders = [
     name: 'Carri Crawford',
     jobTitle: 'Director and executive coach',
     linkedin: 'https://www.linkedin.com/in/carolyn-carri-crawford-38305a5/',
-    bio: 'Over 20 years in financial services and 20 years coaching executives. Translates complex financial topics into clear, practical steps for finance leaders.',
+    bio: 'Began her career in financial markets, then spent more than 30 years coaching leaders and technical experts to communicate clearly and with confidence. Understands the Bitcoin space well.',
   },
   {
     id: `${SITE_URL}/about#chris`,

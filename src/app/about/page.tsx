@@ -40,7 +40,7 @@ const directors = [
     image: '/images/about/carri.jpg',
     imageClass: 'object-top',
     linkedin: 'https://www.linkedin.com/in/carolyn-carri-crawford-38305a5/',
-    bio: 'Carri has spent over 20 years in financial services and 20 years coaching executives. She has run companies with tight controls and knows how finance teams think. She translates complex financial topics into clear, practical steps.',
+    bio: 'Carri began her career in financial markets and has spent more than 30 years coaching leaders and technical experts to communicate clearly and with confidence. She has run companies with tight controls, knows how finance teams think and understands the Bitcoin space well.',
   },
   {
     id: 'chris',
@@ -74,11 +74,12 @@ export default function AboutPage() {
           <div>
             <Eyebrow>Our story</Eyebrow>
             <h2 className='font-display font-medium text-[34px] sm:text-[42px] leading-tight text-[#1A1915] mb-6'>
-              A finance coach and a technologist
+              A communication coach and a technologist
             </h2>
             <div className='space-y-5 text-[#4A4740]'>
               <p>
-                Carri brings 20 years in financial services and 20 years coaching executives. Chris brings deep technology
+                Carri began her career in finance and has spent more than 30 years coaching leaders to communicate clearly.
+                Chris brings deep technology
                 expertise and years of Bitcoin study. Together they teach finance leaders how Bitcoin works and what it
                 means for their organisation.
               </p>

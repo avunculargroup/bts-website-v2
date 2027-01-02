@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
   path: '/coaching',
   title: 'Executive coaching on Bitcoin',
   description:
-    "One-on-one and small-group coaching on Bitcoin for directors and senior leaders, with Carri Crawford and Chris Pollard. Private, in person and at your pace.",
+    "One-on-one and small-group coaching on Bitcoin for directors and senior leaders, with Carri Crawford. Private, in person and at your pace.",
   image: 'coaching',
   imageAlt: 'A private place to work through Bitcoin.',
 });
@@ -71,12 +71,14 @@ export default function CoachingPage() {
         <Container maxWidth='4xl' className='py-20 sm:py-24'>
           <Eyebrow>How it works</Eyebrow>
           <h2 className='font-display font-medium text-[32px] sm:text-[40px] leading-tight text-[#1A1915] mb-6'>
-            Carri coaches. Chris brings the Bitcoin.
+            Coaching with Carri Crawford
           </h2>
           <div className='space-y-5 text-[#4A4740]'>
             <p>
-              Carri Crawford has coached executives for 20 years, after 20 years in financial services. Chris Pollard is a
-              technologist who has studied Bitcoin for years. Sessions draw on both.
+              Carri Crawford began her career in finance, and now coaches leaders and technical experts to communicate
+              clearly and with confidence, whether they are speaking to a board, investors or their own team. She has been part of the Bitcoin space and
+              understands it well, so sessions cover what you need to know about Bitcoin and how to explain it to the people
+              you answer to.
             </p>
             <p>
               We agree the number and rhythm of sessions with you at the start. We meet in person in Melbourne, and
