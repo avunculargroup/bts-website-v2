@@ -70,7 +70,7 @@ export function EnquiryForm({
       </div>
       <div>
         <label htmlFor={`${id}-email`} className={c.label}>
-          Work email
+          Email
         </label>
         <input id={`${id}-email`} name='email' type='email' required autoComplete='email' className={c.input} />
       </div>
